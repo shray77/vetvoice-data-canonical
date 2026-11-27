@@ -1,0 +1,29 @@
+{
+  "drugs_calc": [
+    {
+      "id": 1,
+      "name": "Амоксициллин 10%",
+      "inn": "амоксициллин",
+      "form": "раствор",
+      "animals": ["Собаки", "КРС"],
+      "dose_unit": "мг/кг",
+      "dose_per_kg": 10,
+      "concentration": 100,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 0,
+      "animal_specific": {"Собаки": {"dose_per_kg": 10, "dose_unit": "мг/кг"}}
+    },
+    {
+      "id": 2,
+      "name": "Инсулин",
+      "inn": "инсулин",
+      "form": "раствор",
+      "animals": ["Собаки"],
+      "dose_unit": "МЕ/кг",
+      "dose_per_kg": 0.5,
+      "concentration": 40,
+      "concentration_unit": "МЕ/мл",
+      "concentration_me": 40
+    }
+  ]
+}

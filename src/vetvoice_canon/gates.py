@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+from typing import Iterable
+
+from .model import CanonicalDrug, Issue
+
+# Sanity ceiling for a 10 kg animal. Real injectable volumes are far below it.
+MAX_ML_PER_10KG = 1000.0
+MIN_ML_PER_10KG = 0.0001
+
+
+def run_gates(records: Iterable[CanonicalDrug]) -> list[Issue]:
+    issues: list[Issue] = []
+    for drug in records:
+        raw = drug.issues
+
+        if "concentration_unit_iu_but_kind_mg" in raw:
+            issues.append(
+                Issue(
+                    "ERROR",
+                    "iu_unit_with_mg_value",
+                    drug.id,
+                    "concentration_unit claims IU but the parsed value is mg — "
+                    "B-4 would turn it into a false IU concentration",
+                )
+            )
+
+        if drug.dose_kind == "iu" and drug.concentration_kind not in ("iu_per_ml", "iu_per_g"):
+            issues.append(
+                Issue(
+                    "WARN",
+                    "iu_dose_without_iu_concentration",
+                    drug.id,
+                    "IU dose has no trustworthy IU concentration; runtime must show 'по инструкции'",
+                )
+            )
+
+        if drug.dose_kind == "unknown":
+            issues.append(
+                Issue("WARN", "unknown_dose_kind", drug.id, "dose unit could not be determined")
+            )
+
+        if drug.volume_10kg is not None:
+            volume = drug.volume_10kg
+            # Zero is a legitimate "no calc" result for fixed/unknown doses.
+            if volume > MAX_ML_PER_10KG or (0 < volume < MIN_ML_PER_10KG):
+                issues.append(
+                    Issue(
+                        "ERROR",
+                        "implausible_volume",
+                        drug.id,
+                        f"computed {volume:g} {drug.admin_unit} for 10 kg — check dose/concentration units",
+                    )
+                )
+
+        if "dose_unit_from_notes" in raw:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "dose_unit_from_notes",
+                    drug.id,
+                    "IU dose marker came from a free-text note; encode it as a typed field",
+                )
+            )
+
+        if "foreign_substance_near_inn" in raw or "unit_mismatch" in raw:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "ambiguous_composition",
+                    drug.id,
+                    "composition mentions several units; concentration was left unknown",
+                )
+            )
+
+    return issues
+
+
+def format_issues(issues: Iterable[Issue]) -> str:
+    lines = [str(issue) for issue in issues]
+    if not lines:
+        return "OK: no issues"
+    errors = sum(1 for i in issues if i.severity == "ERROR")
+    warns = sum(1 for i in issues if i.severity == "WARN")
+    return "\n".join(lines) + f"\nSUMMARY: {errors} errors, {warns} warnings"

@@ -1,0 +1,141 @@
+from __future__ import annotations
+
+import re
+
+from .model import ConcentrationResult
+from .units import clean_text, detect_concentration_unit, is_iu_word, last_number_in_token, parse_loose_number
+
+# Longest alternatives first so "мг" is not eaten by a shorter token.
+_TOKEN_RE = re.compile(
+    r"(?P<num>\d+(?:[\s.,]\d+)*)\s*"
+    r"(?P<unit>мкг|мг|международных|единиц|ед|iu|me|ed|ме|%|шт)",
+    re.IGNORECASE,
+)
+
+_KIND_BY_DESIRED = {"iu": "iu_per_ml", "mg": "mg_per_ml", "mcg": "mcg_per_ml"}
+
+
+def _unit_kind(word: str) -> str:
+    lowered = clean_text(word).lower()
+    if is_iu_word(lowered):
+        return "iu"
+    if lowered.startswith("мкг"):
+        return "mcg"
+    if lowered.startswith("мг"):
+        return "mg"
+    if lowered.startswith(("шт", "таб")):
+        return "count"
+    return "unknown"
+
+
+def _inn_variants(inn: str) -> list[str]:
+    variants: list[str] = []
+    full = clean_text(inn).lower()
+    if len(full) >= 4:
+        variants.append(full)
+    for word in re.split(r"[,\s()]+", full):
+        if len(word) >= 4 and word not in variants:
+            variants.append(word)
+    return variants
+
+
+def extract_concentration(
+    composition: str | None,
+    inn: str | None,
+    desired_kind: str,
+) -> ConcentrationResult:
+    """Find the concentration that belongs to ``inn``.
+
+    Design rule: **fail closed**. If the text is ambiguous — a different
+    substance's IU number sits closer to the INN than our own number — the
+    function returns ``unknown`` with an issue instead of guessing.
+    """
+    text = clean_text(composition)
+    if not text:
+        return ConcentrationResult(issues=("no_composition",))
+
+    lower = text.lower()
+    variants = _inn_variants(inn or "")
+    positions: list[tuple[int, int]] = []
+    for variant in variants:
+        for match in re.finditer(re.escape(variant), lower):
+            positions.append((match.start(), match.end()))
+    if not positions:
+        return ConcentrationResult(issues=("inn_not_found",))
+
+    tokens: list[tuple[int, int, float, str, str]] = []
+    for match in _TOKEN_RE.finditer(lower):
+        raw = match.group("num")
+        value = parse_loose_number(raw)
+        if value is None:
+            value = last_number_in_token(raw)
+        if value is None or value <= 0:
+            continue
+        tokens.append(
+            (match.start(), match.end(), value, _unit_kind(match.group("unit")), match.group("unit"))
+        )
+
+    candidates: list[tuple[int, tuple[int, int, float, str, str], str]] = []
+    for inn_start, inn_end in positions:
+        for token in tokens:
+            tok_start, tok_end, _, _, _ = token
+            if tok_end <= inn_start:
+                between = lower[tok_end:inn_start]
+                distance = inn_start - tok_end
+            elif tok_start >= inn_end:
+                between = lower[inn_end:tok_start]
+                distance = tok_start - inn_end
+            else:
+                continue
+            if ";" in between or distance > 90:
+                continue
+            candidates.append((distance, token, between))
+
+    if not candidates:
+        return ConcentrationResult(issues=("no_number_near_inn",))
+
+    wanted = [c for c in candidates if c[1][3] == desired_kind]
+    if not wanted:
+        return ConcentrationResult(
+            issues=("unit_mismatch",),
+            evidence=f"near INN: {candidates[0][1][2]} {candidates[0][1][4]}",
+        )
+
+    distance, token, between = min(wanted, key=lambda c: c[0])
+    # Combined products often list several substances with different units.
+    # If a foreign unit sits next to the INN, fail closed instead of stealing
+    # either number.
+    foreign = [
+        c
+        for c in candidates
+        if c[1][3] not in ("unknown", desired_kind)
+        and (c[0] <= 15 or c[0] + 5 < distance)
+    ]
+    if foreign:
+        return ConcentrationResult(
+            issues=("foreign_substance_near_inn",),
+            evidence=f"foreign {foreign[0][1][4]} token near own {token[4]}",
+        )
+
+    clause_start = max(0, token[0] - 60)
+    clause_end = min(len(text), token[1] + 60)
+    clause = text[clause_start:clause_end]
+    _, admin_unit = detect_concentration_unit(clause)
+    # The kind is defined by the token we actually selected, not by other
+    # numbers elsewhere in the clause.
+    kind = {
+        "iu": "iu_per_g" if admin_unit == "г" else "iu_per_ml",
+        "mg": "mg_per_ml",
+        "mcg": "mcg_per_ml",
+        "count": "mg_per_tab",
+    }.get(token[3], "unknown")
+    if kind == "unknown":
+        kind = _KIND_BY_DESIRED.get(desired_kind, "unknown")
+
+    evidence = f"{token[2]:g} {token[4]} near '{inn or ''}'"
+    return ConcentrationResult(
+        value=token[2],
+        kind=kind,
+        admin_unit=admin_unit,
+        evidence=evidence,
+    )

@@ -1,0 +1,78 @@
+{
+  "drugs_calc": [
+    {
+      "id": 768,
+      "name": "Интроцил Памп",
+      "inn": "спектиномицин, колистин",
+      "form": "порошок",
+      "animals": ["КРС"],
+      "dose_unit": "МЕ/кг",
+      "dose_per_kg": 50000,
+      "concentration": 50,
+      "concentration_unit": "МЕ/мл",
+      "concentration_me": 0,
+      "animal_specific": {"КРС": {"dose_per_kg": 50000, "dose_unit": "МЕ/кг"}}
+    },
+    {
+      "id": 409,
+      "name": "Полиген",
+      "inn": "гентамицин, колистин",
+      "form": "раствор",
+      "animals": ["Птица"],
+      "dose_unit": "МЕ/кг",
+      "dose_per_kg": 50000,
+      "concentration": 300,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 0
+    },
+    {
+      "id": 73,
+      "name": "Пульмосол",
+      "inn": "китасамицин, колистин",
+      "form": "раствор",
+      "animals": ["КРС"],
+      "dose_unit": "мг/кг",
+      "dose_per_kg": 10,
+      "concentration": 500000,
+      "concentration_unit": "МЕ/мл",
+      "concentration_me": 500000,
+      "animal_specific": {"КРС": {"dose_per_kg": 10, "dose_unit": "МЕ/кг"}}
+    },
+    {
+      "id": 43,
+      "name": "Колистин",
+      "inn": "колистин",
+      "form": "порошок",
+      "animals": ["Птица"],
+      "dose_unit": "МЕ/кг",
+      "dose_per_kg": 50000,
+      "concentration": null,
+      "concentration_unit": "МЕ/мл",
+      "concentration_me": 0
+    },
+    {
+      "id": 249,
+      "name": "Тривит",
+      "inn": "ретинол, токоферол",
+      "form": "раствор",
+      "animals": ["Собаки"],
+      "dose_unit": "МЕ/кг",
+      "dose_per_kg": 30000,
+      "concentration": 0,
+      "concentration_unit": "",
+      "concentration_me": 0
+    },
+    {
+      "id": 999960,
+      "name": "Строковая концентрация",
+      "inn": "тест",
+      "form": "раствор",
+      "animals": ["Собаки"],
+      "dose_unit": "мг/кг",
+      "dose_per_kg": 1,
+      "concentration": 0,
+      "concentration_unit": "мг/мл",
+      "concentration_me": "1000"
+    }
+  ]
+}
