@@ -49,6 +49,9 @@ vetvoice-canon validate --canonical out/drugs_canonical.json
 
 # Разбор конкретной записи
 vetvoice-canon explain --canonical out/drugs_canonical.json --id 768
+
+# Human-readable отчёт по всему файлу (Markdown)
+vetvoice-canon report --canonical out/drugs_canonical.json --out report.md
 ```
 
 Источники можно задать переменной `VETVOICE_SOURCE`.
@@ -65,7 +68,8 @@ vetvoice-canon explain --canonical out/drugs_canonical.json --id 768
 Это **скелет**: покрыты ключевые ловушки (B-4, NBSP, «10, 30, 60 мг», чужое МЕ, МЕ/г, IU-дозы в `dose_mg_kg` с note-маркером). Ожидаемые расширения второго прохода:
 
 - гейты на правдоподобные диапазоны по виду животного и длительности курса;
-- enricer для `withdrawal_by_product`, `unofficial_protocols`, `side_effects`;
+- enricer для `unofficial_protocols`, `side_effects` (каренции из `advanced/withdrawal_by_product.json` уже подключены);
+- улучшение поиска составов для 1373 записей с `inn_not_found` (разные написания МНН);
 - value-сравнение с реальным прогоном Flutter-тестов VetVoice;
 - экспорт human-readable отчёта по каждому препарату (`explain` уже есть).
 

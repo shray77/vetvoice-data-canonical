@@ -15,6 +15,9 @@ SOURCE_FILES = {
     "registry": "drugs_registry.json",
     "dosage": "dosage_database.json",
 }
+OPTIONAL_SOURCE_FILES = {
+    "withdrawal": "advanced/withdrawal_by_product.json",
+}
 SCHEMA_VERSION = 1
 
 
@@ -38,6 +41,15 @@ def load_sources(source_dir: str | Path) -> dict[str, Any]:
         raw = path.read_bytes()
         hashes[filename] = hashlib.sha256(raw).hexdigest()
         data[key] = json.loads(raw.decode("utf-8"))
+
+    for key, filename in OPTIONAL_SOURCE_FILES.items():
+        path = root / filename
+        if path.is_file():
+            raw = path.read_bytes()
+            hashes[filename] = hashlib.sha256(raw).hexdigest()
+            data[key] = json.loads(raw.decode("utf-8"))
+        else:
+            data[key] = None
 
     data["_hashes"] = hashes
     return data
@@ -106,20 +118,79 @@ def _index_dosage(dosage: Any) -> dict[str, dict[str, dict[str, Any]]]:
     return index
 
 
-def _registry_composition(index: dict[str, str], inn: str) -> str:
-    normalized = clean_text(inn).lower()
+def _tokens(name: str) -> set[str]:
+    return {token for token in re.split(r"[,\s()+/;]+", clean_text(name).lower()) if len(token) >= 4}
+
+
+def match_key(index: dict[str, Any], name: str) -> str | None:
+    """Resolve a combined INN to an index key by exact, token, then overlap match."""
+    normalized = clean_text(name).lower()
     if normalized in index:
-        return index[normalized]
-    first = re.split(r"[,\s]+", normalized)[0]
-    return index.get(first, "")
+        return normalized
+    tokens = _tokens(name)
+    for token in tokens:
+        if token in index:
+            return token
+    if not tokens:
+        return None
+    best_key = None
+    best_score = 0.0
+    for key in index:
+        key_tokens = _tokens(key)
+        if not key_tokens:
+            continue
+        score = len(tokens & key_tokens) / len(tokens | key_tokens)
+        if score > best_score:
+            best_key, best_score = key, score
+    return best_key if best_key and best_score >= 0.4 else None
+
+
+def match_index(index: dict[str, Any], name: str) -> Any:
+    key = match_key(index, name)
+    return index[key] if key is not None else None
+
+
+def _registry_composition(index: dict[str, str], inn: str) -> tuple[str, str]:
+    key = match_key(index, inn)
+    if key is None:
+        return "", inn
+    return index[key], key
 
 
 def _dosage_for_inn(index: dict[str, dict[str, dict[str, Any]]], inn: str) -> dict[str, Any] | None:
-    normalized = clean_text(inn).lower()
-    if normalized in index:
-        return index[normalized].get("_")
-    first = re.split(r"[,\s]+", normalized)[0]
-    return index.get(first, {}).get("_")
+    entry = match_index(index, inn)
+    return entry.get("_") if isinstance(entry, dict) else None
+
+
+def _index_withdrawal(withdrawal: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    index: dict[str, dict[str, Any]] = {}
+    for entry in (withdrawal or {}).get("drugs", []):
+        inn = clean_text(entry.get("inn"))
+        if not inn:
+            continue
+        normalized = inn.lower()
+        index[normalized] = {
+            "products": entry.get("products") or {},
+            "notes": clean_text(entry.get("notes")),
+        }
+        for token in _tokens(inn):
+            index.setdefault(token, index[normalized])
+    return index
+
+
+def _extract_for_any_inn(composition: str, inn: str, dose_kind: str):
+    """Try every INN component; combined products list several substances."""
+    candidates = [inn] + [token for token in _tokens(inn) if len(token) >= 4]
+    best = None
+    last = None
+    for candidate in candidates:
+        result = extract_concentration(composition, candidate, dose_kind)
+        last = result
+        if result.value is not None and not result.issues:
+            return result
+        if result.value is not None and best is None:
+            best = result
+    return best or last or extract_concentration(composition, inn, dose_kind)
 
 
 def _resolve_concentration(
@@ -149,7 +220,7 @@ def _resolve_concentration(
         return value, kind, "calc", admin, issues, conc_text
 
     if registry_composition:
-        extracted = extract_concentration(registry_composition, inn, dose_kind)
+        extracted = _extract_for_any_inn(registry_composition, inn, dose_kind)
         issues.extend(extracted.issues)
         if extracted.value is not None and extracted.value > 0:
             return extracted.value, extracted.kind, "registry", extracted.admin_unit, issues, conc_text
@@ -175,15 +246,15 @@ def _canonical_from_calc(
     calc: dict[str, Any],
     registry_index: dict[str, str],
     dosage_index: dict[str, dict[str, dict[str, Any]]],
+    withdrawal_index: dict[str, dict[str, Any]],
 ) -> CanonicalDrug:
     name = str(calc.get("name") or "")
     inn = clean_text(calc.get("inn"))
-    first_inn = re.split(r"[,\s]+", inn.lower())[0]
 
     kind, value, low, high, unit = _dose_from_mapping(calc, "dose")
     issues: list[str] = []
 
-    from_dosage = _dosage_for_inn(dosage_index, first_inn)
+    from_dosage = _dosage_for_inn(dosage_index, inn)
     if from_dosage:
         notes = clean_text(from_dosage.get("notes"))
         iu_value = _as_number(from_dosage.get("dose_iu_kg"))
@@ -207,11 +278,16 @@ def _canonical_from_calc(
             SpeciesDose(str(species), s_kind, s_value, s_low, s_high, s_unit or str(data.get("dose_unit") or ""))
         )
 
-    composition = _registry_composition(registry_index, first_inn)
+    composition, registry_inn = _registry_composition(registry_index, inn)
     conc_value, conc_kind, conc_source, admin, conc_issues, conc_text = _resolve_concentration(
-        calc, composition, first_inn, kind
+        calc, composition, registry_inn, kind
     )
     issues.extend(conc_issues)
+
+    withdrawal = match_index(withdrawal_index, inn)
+    if withdrawal is None:
+        withdrawal = match_index(withdrawal_index, name)
+    withdrawal_data = dict(withdrawal) if isinstance(withdrawal, dict) else {}
 
     volume, volume_unit = _compute_volume(kind, value, conc_kind, conc_value)
     volume_10kg = volume * 10 if volume is not None else None
@@ -242,6 +318,7 @@ def _canonical_from_calc(
         volume_per_kg=volume,
         volume_10kg=volume_10kg,
         species_doses=species_doses,
+        withdrawal=withdrawal_data,
         status=status,
         issues=issues,
     )
@@ -251,12 +328,13 @@ def normalize_all(sources: dict[str, Any], limit: int | None = None) -> list[Can
     calc_records = sources["calc"].get("drugs_calc") or []
     registry_index = _index_registry(sources["registry"])
     dosage_index = _index_dosage(sources["dosage"])
+    withdrawal_index = _index_withdrawal(sources.get("withdrawal"))
 
     result: list[CanonicalDrug] = []
     for calc in calc_records:
         if limit is not None and len(result) >= limit:
             break
-        result.append(_canonical_from_calc(calc, registry_index, dosage_index))
+        result.append(_canonical_from_calc(calc, registry_index, dosage_index, withdrawal_index))
     return result
 
 

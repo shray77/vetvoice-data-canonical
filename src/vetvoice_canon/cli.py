@@ -8,15 +8,8 @@ from pathlib import Path
 
 from .gates import format_issues, run_gates
 from .model import CanonicalDrug
-from .normalize import (
-    canonical_document,
-    dumps_canonical,
-    generate_document,
-    load_sources,
-    normalize_all,
-    read_canonical,
-    write_canonical,
-)
+from .normalize import generate_document, read_canonical, write_canonical
+from .report import render_report
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -39,6 +32,10 @@ def _build_parser() -> argparse.ArgumentParser:
     explain = sub.add_parser("explain", help="print one canonical record")
     explain.add_argument("--canonical", required=True)
     explain.add_argument("--id", type=int, required=True)
+
+    report = sub.add_parser("report", help="render a Markdown report for a canonical file")
+    report.add_argument("--canonical", required=True)
+    report.add_argument("--out", default=None, help="write to file instead of stdout")
 
     return parser
 
@@ -81,6 +78,15 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
         print(f"id {args.id} not found", file=sys.stderr)
         return 1
+
+    if args.command == "report":
+        text = render_report(read_canonical(args.canonical))
+        if args.out:
+            Path(args.out).write_text(text, encoding="utf-8")
+            print(f"wrote {args.out}")
+        else:
+            print(text)
+        return 0
 
     return 2
 

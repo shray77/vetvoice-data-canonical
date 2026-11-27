@@ -83,6 +83,7 @@ class CanonicalDrug:
     volume_per_kg: float | None = None
     volume_10kg: float | None = None
     species_doses: list[SpeciesDose] = field(default_factory=list)
+    withdrawal: dict[str, Any] = field(default_factory=dict)
     status: str = "unknown"  # ok | unknown | conflict
     issues: list[str] = field(default_factory=list)
 
