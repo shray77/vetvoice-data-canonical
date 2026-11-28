@@ -20,11 +20,26 @@ jobs:
         run: python -m pip install -e '.[dev]'
       - name: Unit tests
         run: python -m pytest
-      - name: End-to-end normalize / check / validate
+      - name: End-to-end normalize / validate (fixtures)
         run: |
           python -m vetvoice_canon.cli normalize --source-dir tests/fixtures/clean --out-dir /tmp/canon
-          python -m vetvoice_canon.cli check --source-dir tests/fixtures/clean --canonical /tmp/canon/drugs_canonical.json
           python -m vetvoice_canon.cli validate --canonical /tmp/canon/drugs_canonical.json
+      - name: Checkout VetVoice — живые ассеты (Task 264, п.28)
+        # Раньше check сравнивал /tmp/canon с самим собой (normalize в
+        # /tmp/canon, потом check --canonical /tmp/canon/...) — тавтология,
+        # дрейф реальных данных не ловился. Берём настоящие ассеты.
+        uses: actions/checkout@v4
+        with:
+          repository: shray77/vetvoice
+          path: vetvoice
+      - name: Real-data check + compare (Task 264, п.28-29)
+        # check: закоммиченный канон не протух относительно живых ассетов
+        # VetVoice. compare: сверка с расчётом приложения (порт appsim) на
+        # РЕАЛЬНЫХ данных (не только 24 фикстурах) — divergent=0 обязателен
+        # (compare возвращает код 1 при расхождении).
+        run: |
+          vetvoice-canon check --source-dir vetvoice/assets/data --canonical assets/data/drugs_canonical.json
+          vetvoice-canon compare --calc vetvoice/assets/data/drugs_calc.json --canonical assets/data/drugs_canonical.json
       - name: Dirty fixture must produce semantic gates
         run: |
           python -m vetvoice_canon.cli normalize --source-dir tests/fixtures/sources --out-dir /tmp/canon-dirty

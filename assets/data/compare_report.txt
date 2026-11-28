@@ -1,6 +1,6 @@
 both computed, divergent: 0
 app computed, canonical unknown: 0
-canonical computed, app unknown: 15
+canonical computed, app unknown: 16
   canon-only #43 Полимиксин 6 млн. МЕ и 12 млн. МЕ: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
   canon-only #52 Гидрокол: 0.125 (app: me_dose_without_me_conc; canon source: registry)
   canon-only #88 Магколистин®-Форте: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
@@ -10,6 +10,7 @@ canonical computed, app unknown: 15
   canon-only #773 НЕОКОЛ ВС: 0.416667 (app: me_dose_without_me_conc; canon source: registry)
   canon-only #820 Интестил: 0.208333 (app: me_dose_without_me_conc; canon source: registry)
   canon-only #836 ВЕТКОЛ ВС 6 и ВЕТКОЛ ВС 12: 0.0833333 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #1059 Мультивит: 0.1 (app: no_concentration_or_dose; canon source: registry)
   canon-only #1144 Колимиксол® 6 млн МЕ и 12 млн МЕ: 0.0833333 (app: me_dose_without_me_conc; canon source: registry)
   canon-only #1147 Колистин 12 млн АВЗ: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
   canon-only #1335 Колибак® 6 и Колибак® 12: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)

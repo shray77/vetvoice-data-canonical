@@ -3516,10 +3516,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "азитромицина дигидрат - 15 мг, неомицина сульфат - 5 мг, полимиксина В сульфат - 10 000 МЕ, а также вспомогательные вещества: парафин жидкий, ланолин, нипагин, нипазол, вазелин",
-      "concentration_value": 15.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 10.0,
@@ -3530,7 +3530,7 @@
       "id": 63,
       "inn": "азитромицин, неомицин, полимиксин В",
       "issues": [
-        "concentration_unit_iu_but_kind_mg"
+        "foreign_substance_near_inn"
       ],
       "name": "ОФТАЛЬМИКА® мазь глазная",
       "side_effects": [],
@@ -3574,7 +3574,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "conflict",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Антибиотик широкого спектра действия из группы макролидов",
@@ -8378,10 +8378,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Трисульфон® суспензия для орального применения в 100 мл содержит в качестве действующих веществ 40 г сульфамонометоксина (в форме сульфамонометоксина натрия) и 8 г триметоприма, а в качестве вспомогательных веществ микрокристаллическую целлюлозу, полисорбат 80, натрия кармелозу, сорбитол, натрий сахаристый, бензиловый спирт, симетикон, деминерализованную воду.",
-      "concentration_value": 40000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 30.0,
@@ -8391,7 +8391,9 @@
       "form": "Суспензия для орального применения",
       "id": 141,
       "inn": "сульфамонометоксин, триметоприм",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Трисульфон® суспензия для орального применения",
       "side_effects": [],
       "species": [
@@ -8425,7 +8427,7 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Комбинированныый сульфаниламидный антибактериальный препарат",
@@ -8436,8 +8438,8 @@
           "name": "Триметоприм/Сульфаметаксозол"
         }
       ],
-      "volume_10kg": 0.0066666749999999995,
-      "volume_per_kg": 0.0006666675,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -10188,10 +10190,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "В качестве действующего вещества в 1кг содержит 96г салиномицина в виде высушенной ферментационной массы и 75г никарбазина, а также вспомогательные вещества: смесь крахмала и карбоната кальция в равных пропорциях до 1 кг.",
-      "concentration_value": 75000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 6.0,
@@ -10201,7 +10203,9 @@
       "form": "Порошок для приёма внутрь",
       "id": 170,
       "inn": "никарбазин, салиномицин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Максибокс",
       "side_effects": [],
       "species": [
@@ -10217,10 +10221,10 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [],
-      "volume_10kg": 0.0006666666666666668,
-      "volume_per_kg": 6.666666666666667e-05,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "Химический кокцидиостатик. Не для несушек.",
         "products": {
@@ -11997,7 +12001,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 1 г содержит в качестве действующих веществ: амоксициллина тригидрат – 200,0 мг, колистина сульфат – 1 200 000 МЕ, а также вспомогательные вещества: натрия тетраборат декагидрат, натрия цитрат, диоксид кремния коллоидный безводный и моногидрат лактозы.",
       "concentration_value": 200.0,
@@ -12010,9 +12014,7 @@
       "form": "Порошок для приёма внутрь",
       "id": 201,
       "inn": "амоксициллин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Димоксан WS",
       "side_effects": [],
       "species": [
@@ -12046,7 +12048,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Консультация по состоянию животного - 10 июля 2025",
@@ -12057,8 +12059,8 @@
           "name": "Амоксициллин/клавулановая кислота или цефалоспорины первого поколения"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 0.5,
+      "volume_per_kg": 0.05,
       "withdrawal": {
         "notes": "Длительные сроки - препараты пенициллина!",
         "products": {
@@ -12215,7 +12217,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "содержит в 100 г в качестве действующих веществ метилурацил - 4 г и левомицетин - 0,75 г, а в качестве вспомогательных веществ: поли-этиленоксид-400 и полиэтиленоксид-1500.",
-      "concentration_value": 4000.0,
+      "concentration_value": 7.5,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 60.0,
@@ -12248,8 +12250,8 @@
           "name": "Хлорамфеникол"
         }
       ],
-      "volume_10kg": 0.125,
-      "volume_per_kg": 0.0125,
+      "volume_10kg": 66.66666666666667,
+      "volume_per_kg": 6.666666666666667,
       "withdrawal": {
         "notes": "АБСОЛЮТНО ЗАПРЕЩЁН для пищевых животных во всём мире! Только для непродуктивных.",
         "products": {
@@ -15408,10 +15410,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Вакцина изготовлена из культуры клеток фибробластов СПФ-эмбрионов кур, инфицированной рекомбинантным вирусом «rHVT/ND», представляющим собой вирус герпеса индеек (штамм FC-126), в ДНК которого встроен F-ген, кодирующий протективный эпитоп вируса ньюкаслской болезни (штамм D-26) с добавлением криопротектора №1 (минимальная эссенциальная среда Игла (ЕМЕМ), L-глутамин, натрия бикарбонат, 4-(2-гидроксиэтил)-1- пиперазинэтансульфоновая кислота (HEPES), сыворотка крупного рогатого скота, вода для инъе",
-      "concentration_value": 2000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -15421,7 +15423,9 @@
       "form": "Концентрат для приготовления суспензии для инъекций",
       "id": 260,
       "inn": "Вакцина против болезней Ньюкасла и Марека живая замороженная векторная",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "ВЕКТОРМУН® ND",
       "side_effects": [],
       "species": [
@@ -17407,7 +17411,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующих веществ в 1 мл препарата содержится энрофлоксацин - 100 мг и колистина сульфат - 1 200 000 ME, а также вспомогательные вещества: спирт бензиновый, молочная кислота и вода очищенная - до 1 мл.",
       "concentration_value": 100.0,
@@ -17420,9 +17424,7 @@
       "form": "Раствор для приема внутрь",
       "id": 293,
       "inn": "энрофлоксацин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Витроцил",
       "side_effects": [
         {
@@ -17471,7 +17473,7 @@
           "species": "Птица"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -17482,8 +17484,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -18912,10 +18914,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "аттенуированный вирус оспы птиц (ОП), штамм «Cutter», в ДНК которого встроены гены вируса инфекционного ларингототрахеита (ИЛТ) штаммов «632» и «NS175», культивируемого на культуре клеток фибробластов СПФ-эмбрионов кур с добавлением лактозы в качестве стабилизатора, гентамицина сульфата и амфотерицина В в качестве консервантов",
-      "concentration_value": 2000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -18925,7 +18927,9 @@
       "form": "Лиофилизат для приготовления суспензии для инъекций (вакцина); раствор для разведения вакцины для инъекционного применения (разбавитель)",
       "id": 315,
       "inn": "Вакцина против оспы и инфекционного ларинготрахеита птиц живая векторная с разбавителем",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "ВЕКТОРМУН FP-LT",
       "side_effects": [],
       "species": [
@@ -24216,7 +24220,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 100 г в качестве действующих веществ содержит 4 г флорфеникола, а в качестве вспомогательных веществ - пропиленгликоль и мел.",
-      "concentration_value": 4000.0,
+      "concentration_value": 40.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 18.0,
@@ -24269,8 +24273,8 @@
           "name": "Флорфеникол"
         }
       ],
-      "volume_10kg": 0.0375,
-      "volume_per_kg": 0.00375,
+      "volume_10kg": 3.75,
+      "volume_per_kg": 0.375,
       "withdrawal": {
         "notes": "Длительный срок! Планировать заранее.",
         "products": {
@@ -24516,7 +24520,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "Содержит в 1 мл в качестве действующих веществ нитазоксанид 54 мг, и колистина сульфат 600 000 МЕ, а также вспомогательные вещества: соляную кислоту, бензиловый спирт, кремния диоксид коллоидный, пропиленгликоль.",
       "concentration_value": 54.0,
@@ -24529,9 +24533,7 @@
       "form": "Суспензия для приема внутрь",
       "id": 406,
       "inn": "нитазоксанид, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Неокальф",
       "side_effects": [],
       "species": [
@@ -24583,10 +24585,10 @@
           "species": "Пушные звери"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -27182,7 +27184,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующего вещества содержит амоксициллина тригидрат - 80,0 г, а в качестве вспомогательных веществ: натрия цитрат - 2 г, натрий углекислый - до 100 г",
-      "concentration_value": 80000.0,
+      "concentration_value": 800.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -27233,8 +27235,8 @@
           "name": "Амоксициллин/клавулановая кислота или цефалоспорины первого поколения"
         }
       ],
-      "volume_10kg": 0.00125,
-      "volume_per_kg": 0.000125,
+      "volume_10kg": 0.125,
+      "volume_per_kg": 0.0125,
       "withdrawal": {
         "notes": "Длительные сроки - препараты пенициллина!",
         "products": {
@@ -27737,7 +27739,8 @@
       "name": "Бинакар Rus",
       "side_effects": [],
       "species": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -27774,7 +27777,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующего вещества в 1 кг содержит высушенную ферментационную массу энрамицина с активностью 80 г энрамицина моногидрата, а также вспомогательный компонент - порошок из рисовых отрубей - до 1 кг.",
-      "concentration_value": 80000.0,
+      "concentration_value": 80.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -27808,8 +27811,8 @@
       ],
       "status": "ok",
       "unofficial_protocols": [],
-      "volume_10kg": 0.00125,
-      "volume_per_kg": 0.000125,
+      "volume_10kg": 1.25,
+      "volume_per_kg": 0.125,
       "withdrawal": {}
     },
     {
@@ -29756,7 +29759,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "Содержит в 1 г в качестве действующих веществ 450 мг тилозина тартрата и 2400 000 ME колистина сульфата, а в качестве вспомогательных веществ - кислоту винную, кислоту аскорбиновую, глицин и сахар белый.",
       "concentration_value": 450.0,
@@ -29769,9 +29772,7 @@
       "form": "Порошок для орального применения",
       "id": 481,
       "inn": "тилозин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Солютистин®",
       "side_effects": [
         {
@@ -29810,7 +29811,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "",
@@ -29821,8 +29822,8 @@
           "name": "Эритромицин или тилозин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 0.4444444444444445,
+      "volume_per_kg": 0.044444444444444446,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -32784,10 +32785,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "В 100 мл содержит в качестве действующих веществ 40 г сульфамонометоксина натрия и 8 г триметоприма, а в качестве вспомогательных веществ: карбоксиметилцеллюлозу натрия (КМЦ натрия), микрокристаллическую целлюлозу (МКЦ), сорбитол жидкий (некристаллизующийся), бензиловый спирт, поливинилпирролидон, воду очищенную.",
-      "concentration_value": 40000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 18.0,
@@ -32797,7 +32798,9 @@
       "form": "Суспензия для приема внутрь",
       "id": 530,
       "inn": "сульфамонометоксин натрия, триметоприм",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Трисульф ВС",
       "side_effects": [],
       "species": [
@@ -32845,7 +32848,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "НПВС. Используется для анальгезии и снижения температуры.",
@@ -32860,8 +32863,8 @@
           "name": "Барбитал натрия"
         }
       ],
-      "volume_10kg": 0.00375,
-      "volume_per_kg": 0.000375,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -37178,7 +37181,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 1 мл содержит в качестве действующих веществ: энрофлоксацин - 100 мг, колистина сульфат - 1000000 ME, а также вспомогательные вещества: кислоту уксусную, трилон Б, пропиленгликоль, воду очищенную.",
       "concentration_value": 100.0,
@@ -37191,9 +37194,7 @@
       "form": "Раствор для приема внутрь",
       "id": 598,
       "inn": "энрофлоксацин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Бактимаг®-О",
       "side_effects": [
         {
@@ -37249,7 +37250,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -37260,8 +37261,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -37840,7 +37841,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 1 мл содержит в качестве действующих веществ ципрофлоксацин (в пересчёте на основание) - 100 мг, окситоцин - 4 международных единицы (ME), а также вспомогательные вещества: пропиленгликоль, трилон Б, нипагин, нипазол и воду для инъекций.",
       "concentration_value": 100.0,
@@ -37853,9 +37854,7 @@
       "form": "Раствор для инъекций",
       "id": 608,
       "inn": "ципрофлоксацин, окситоцин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Метрамаг®",
       "side_effects": [],
       "species": [
@@ -37898,15 +37897,15 @@
           "species": "Птица"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "",
           "name": "Окситоцин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "Немедленное использование молока после введения - ОК",
         "products": {
@@ -38818,10 +38817,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "В качестве действующих веществ содержит: в ошейнике длинной 38 см - 1,25 г имидаклоприда и 0,56 г флуметрина; в ошейнике длинной 70 см - 4,5 г имидаклоприда и 2,03 г флуметрина и вспомогательные вещества: дибутиладипат, пропиленгликоль дикаприлокапрат, эпоксидированное соевое масло, стеариновая кислота, диоксид титана, черный железооксидный пигмент и поливинилхлорид.",
-      "concentration_value": 1250.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -38831,7 +38830,9 @@
       "form": "Полимерная лента",
       "id": 621,
       "inn": "имидаклоприд, флуметрин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Форесто®",
       "side_effects": [],
       "species": [
@@ -38856,15 +38857,15 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Эти средства ингибируют постсинаптические никотиновые ацетилхолиновые рецепторы насекомых, таким образом оказывая избирательное действие в отношении эктопаразитов.",
           "name": "Неоникотиноиды (имидаклоприд, нитенпирам, динотефуран)"
         }
       ],
-      "volume_10kg": 0.08,
-      "volume_per_kg": 0.008,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "Наружное.spot-on. Минимальная системная абсорбция.",
         "products": {
@@ -39837,7 +39838,9 @@
         "Собаки",
         "Кошки",
         "Пушные звери",
-        "Кролики"
+        "Кролики",
+        "КРС",
+        "Птица"
       ],
       "species_doses": [
         {
@@ -40951,7 +40954,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "в качестве действующих веществ в 1 мл содержит энрофлоксацин - 100 мг и колистина сульфат - 1000000 ME, а в качестве вспомогательных веществ: молочную кислоту, метабисульфит натрия и воду дистиллированную.",
       "concentration_value": 100.0,
@@ -40964,9 +40967,7 @@
       "form": "Раствор для приема внутрь",
       "id": 657,
       "inn": "энрофлоксацин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "КОЛИФЛОКС® оральный",
       "side_effects": [
         {
@@ -41031,7 +41032,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -41042,8 +41043,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -41105,10 +41106,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "В 1 флаконе в качестве действующих веществ содержится хлортетрациклин гидрохлорид - 2 г, генциан виолет - 0,5 г, а в качестве вспомогательных веществ: изопропилидон глицерол, полисорбат 80, изопропиловый спирт, пропилент пропел 45.",
-      "concentration_value": 2000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -41118,7 +41119,9 @@
       "form": "Аэрозоль для наружного применения",
       "id": 659,
       "inn": "хлортетрациклин гидрохлорид, генциан виолет",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Чеми спрей",
       "side_effects": [],
       "species": [
@@ -42738,7 +42741,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 100 г содержит в качестве действующего вещества полиметилсилоксана полигидрат - 60 г, а также вспомогательное вещество: воду очищенную.",
-      "concentration_value": 60000.0,
+      "concentration_value": 600.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -44887,10 +44890,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Окситетрациклина гидрохлорид для инъекций в качестве действующего вещества содержит окситетрациклина гидрохлорид - не менее 860 мкг/мг (в пересчете на сухое вещество).",
-      "concentration_value": 860.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 20.0,
@@ -44900,7 +44903,9 @@
       "form": "Порошок для приготовления раствора для инъекций",
       "id": 724,
       "inn": "окситетрациклин",
-      "issues": [],
+      "issues": [
+        "unit_mismatch"
+      ],
       "name": "Окситетрациклина гидрохлорид для инъекций",
       "side_effects": [],
       "species": [
@@ -44961,15 +44966,15 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "",
           "name": "Окситетрациклин"
         }
       ],
-      "volume_10kg": 0.11627906976744186,
-      "volume_per_kg": 0.011627906976744186,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -46876,7 +46881,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 1 г в качестве действующего вещества содержит 100 мг энрофлоксацина, а в качестве вспомогательных веществ безводный коллоидный кремний и моногидрат лактозы.",
-      "concentration_value": 1000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -46937,8 +46942,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": 0.1,
-      "volume_per_kg": 0.01,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "Не для дойных коров в лактацию! Только сухостой.",
         "products": {
@@ -47496,7 +47501,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующих веществ в 1 мл содержит колистина сульфат - 200000 ME и спектиномицин (в виде спектиномицина гидрохлорида) - 50 мг, а также вспомогательные вещества: бензиновый спирт, тартразин, цитрат натрия, пропиленгликоль, лимонную кислоту, натрия гидроксид - до pH 5,0 и воду очищенную до 1 мл.",
       "concentration_value": 50.0,
@@ -47509,9 +47514,7 @@
       "form": "Раствор для приема внутрь",
       "id": 768,
       "inn": "спектиномицин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Интроцил Памп",
       "side_effects": [],
       "species": [
@@ -47572,10 +47575,10 @@
           "species": "Пушные звери"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -51319,7 +51322,8 @@
         }
       ],
       "species": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -51329,6 +51333,12 @@
           "dose_unit": "мг/кг",
           "dose_value": 3.0,
           "species": "Собаки"
+        },
+        {
+          "dose_kind": "mg",
+          "dose_unit": "мг/кг",
+          "dose_value": 0.5,
+          "species": "Кошки"
         }
       ],
       "status": "ok",
@@ -52788,10 +52798,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "В 1 л в качестве действующих веществ содержится: витамин В₁ — 10 г, В₂ -10 г, витамин В₆ -5 г, В₁₂ - 2,5 мг, никотинамид -50 г, биотин- 20 мг, декспантенол - 30 г и вспомогательные компоненты: натрия метилгидроксибензоат, пропиленгликоль, дистиллированная вода - до 1 л.",
-      "concentration_value": 10000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "ml",
       "dose_max": 0.1,
@@ -52801,7 +52811,9 @@
       "form": "Раствор для приема внутрь",
       "id": 849,
       "inn": "витамины В1, В2, В6, В12, никотинамид, биотин, декспантенол",
-      "issues": [],
+      "issues": [
+        "unit_mismatch"
+      ],
       "name": "Комплекс В",
       "side_effects": [],
       "species": [
@@ -52814,7 +52826,7 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Форма: порошок;",
@@ -52827,10 +52839,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Состав на 1 г препарата: Действующие вещества: Антитела к гамма интерферону человека аффинно очищенные - 16 000 ЕМД*; Антитела к СD4 аффинно очищенные -16 000 ЕМД*; Антитела к β2-микроглобулину МНС класса I аффинно очищенные - 16 000 ЕМД*; Антитела к β1-домену МНС класса II аффинно очищенные - 16 000 ЕМД*. * ЕМД - Единицы Модифицирующего Действия. Вспомогательные вещества: Лактозы моногидрат - до 1 г.",
-      "concentration_value": 16000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -52840,7 +52852,9 @@
       "form": "Порошок для приготовления раствора для приема внутрь",
       "id": 850,
       "inn": "не применимо",
-      "issues": [],
+      "issues": [
+        "inn_not_found"
+      ],
       "name": "РАФАМИН®-ВЕТ",
       "side_effects": [],
       "species": [
@@ -53688,7 +53702,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующего вещества 5г йода, а в качестве вспомогательных веществ калия йодид, спирт этиловый и воду очищенную.",
-      "concentration_value": 5000.0,
+      "concentration_value": 50.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -55018,7 +55032,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 100 мл в качестве действующих веществ содержит: бутафосфан - 10,0 г, цианокобаламин - 0,005 г, янтарная кислота - 5,0 г, а в качестве вспомогательных веществ содержит: гидроксид натрия, воду для инъекций.",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -55068,8 +55082,8 @@
           "name": "Транексамовая кислота"
         }
       ],
-      "volume_10kg": 0.01,
-      "volume_per_kg": 0.001,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -56432,10 +56446,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "iu_per_ml",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 1 г в качестве действующих веществ содержит: бензилпенициллин натрия - 70000 ЕД, стрептомицина сульфат - 80000 ЕД, стрептоцид - 0,83 г.",
-      "concentration_value": 830000.0,
+      "concentration_value": 830.0,
       "dose_basis": "per_kg",
       "dose_kind": "iu",
       "dose_max": 12000.0,
@@ -56470,7 +56484,7 @@
           "species": "Лошади"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Антибиотик группы биосинтетических пенициллинов.",
@@ -56485,8 +56499,8 @@
           "name": "Стрептоцид"
         }
       ],
-      "volume_10kg": 0.12048192771084337,
-      "volume_per_kg": 0.012048192771084338,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -60864,7 +60878,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "ихтиол; вазелин медицинский или ветеринарный=",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -63975,10 +63989,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "гранулы для орального применения. Тилмагнум в одной упаковке в качестве действующего вещества содержит 550 г тилозина тартрата, что соответствует 500 г тилозина, или 1,1 кг тилозина тартрата, что соответствует 1 кг тилозина.",
-      "concentration_value": 550000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 24.0,
@@ -63988,7 +64002,9 @@
       "form": "Гранулы для орального применения",
       "id": 1020,
       "inn": "тилозин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Тилмагнум",
       "side_effects": [
         {
@@ -64027,7 +64043,7 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "",
@@ -64038,8 +64054,8 @@
           "name": "Эритромицин или тилозин"
         }
       ],
-      "volume_10kg": 0.0003636363636363636,
-      "volume_per_kg": 3.6363636363636364e-05,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -66404,10 +66420,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
-      "concentration_source": "calc",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "registry",
       "concentration_text": "раствор для орального применения. В 1 мл в качестве действующих веществ содержится: витамин А (ретинол) -10 000 ME, витамин ДЗ (холекальциферол) - 2000 ME, витамин Е (токоферол) -2 мг, витамин В1 (тиамин) - 4,0 мг, витамин В2 (рибофлавин) - 600 мкг, витамин В6 (пиридоксин) - 600 мкг, витамин РР (никотинамид)- 6 мг, декспантенол - 2 мг, витамин С (аскорбиновая кислота) - 20 мг, витамин КЗ - 2 мг, а в качестве вспомогательных веществ: эмульсоген EL 360, нипагин, пропиленгликоль, вода очищенная - д",
-      "concentration_value": 600.0,
+      "concentration_value": 20.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 0.24,
@@ -66417,9 +66433,7 @@
       "form": "Раствор для орального применения",
       "id": 1059,
       "inn": "ретинол, холекальциферол, токоферол, тиамин, рибофлавин, пиридоксин, никотинамид, декспантенол, аскорбиновая кислота, витамин К3",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Мультивит",
       "side_effects": [],
       "species": [
@@ -66433,7 +66447,7 @@
           "species": "Птица"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Профилактика и лечение гипо-и авитаминоза С, период искусственного вскармливания и интенсивного роста, укрепление иммунитета, стрессовые состояния, в составе комплексной терапии при отравлении препаратами железа",
@@ -66448,8 +66462,8 @@
           "name": "Витамин В6"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 0.1,
+      "volume_per_kg": 0.01,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -67293,7 +67307,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующих веществ содержит фипронил 10 г и S- метопрен - 9 г (для собак) или 12 г (для кошек и хорьков), а также вспомогательные вещества: этанол, повидон, полисорбат 80, бутилгидроксианизол, бутилгидрокситолуол и моноэтиловый эфир диэтиленгликоля.",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 8.04,
@@ -67353,8 +67367,8 @@
           "name": "Фипронил"
         }
       ],
-      "volume_10kg": 0.0067,
-      "volume_per_kg": 0.00067,
+      "volume_10kg": 0.67,
+      "volume_per_kg": 0.067,
       "withdrawal": {
         "notes": "Наружное применение. Не всасывается системно.",
         "products": {
@@ -67917,7 +67931,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "раствор для орального применения, содержит в 100 мл в качестве действующего вещества 15 г левофлоксацина (в форме гемигидрата), в качестве вспомогательных веществ: ароматизатор пищевой «Вишня 667», кислоту соляную и воду очищенную до 100 мл.",
-      "concentration_value": 15000.0,
+      "concentration_value": 150.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 6.0,
@@ -67954,8 +67968,8 @@
       ],
       "status": "ok",
       "unofficial_protocols": [],
-      "volume_10kg": 0.003333333333333333,
-      "volume_per_kg": 0.0003333333333333333,
+      "volume_10kg": 0.3333333333333333,
+      "volume_per_kg": 0.03333333333333333,
       "withdrawal": {
         "notes": "Левовращающий изомер ципрофлоксацина. Не для лактирующих.",
         "products": {
@@ -68910,10 +68924,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "термовозгонная смесь в форме порошка для аэрозольного применения. Шашка термовозгонная Тамбей содержит в качестве действующего вещества пихтовое масло - 25%, а в качестве вспомогательных компонентов термическую смесь: торф и аммиачную селитру.",
-      "concentration_value": 25.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -68923,7 +68937,9 @@
       "form": "Термовозгонная смесь в форме порошка для аэрозольного применения",
       "id": 1102,
       "inn": "пихтовое масло",
-      "issues": [],
+      "issues": [
+        "unit_mismatch"
+      ],
       "name": "Шашка термовозгонная Тамбей",
       "side_effects": [],
       "species": [
@@ -72045,10 +72061,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "аэрозоль для наружного применения, в одном баллоне содержит в качестве действующего вещества окситетрациклина гидрохлорид - 4.0 г, а в качестве вспомогательных веществ изопропиловый спирт, полисорбат 80, пейтент голубой, n-бутан.",
-      "concentration_value": 4000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 20.0,
@@ -72058,7 +72074,9 @@
       "form": "Аэрозоль для наружного применения",
       "id": 1150,
       "inn": "окситетрациклин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Террамицин Аэрозоль Спрей",
       "side_effects": [],
       "species": [
@@ -72119,15 +72137,15 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "",
           "name": "Окситетрациклин"
         }
       ],
-      "volume_10kg": 0.025,
-      "volume_per_kg": 0.0025,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -73314,7 +73332,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "Декокс 6% в качестве действующего вещества в 100 г содержит 6 г декоквината и вспомогательные вещества: соевое масло, кремния диоксид коллоидный безводный и пшеничную кормовую муку.",
-      "concentration_value": 6000.0,
+      "concentration_value": 60.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 2.4,
@@ -73358,8 +73376,8 @@
       ],
       "status": "ok",
       "unofficial_protocols": [],
-      "volume_10kg": 0.003333333333333333,
-      "volume_per_kg": 0.0003333333333333333,
+      "volume_10kg": 0.3333333333333333,
+      "volume_per_kg": 0.03333333333333333,
       "withdrawal": {}
     },
     {
@@ -75916,7 +75934,8 @@
       "name": "Форвет® капли глазные 0,004%",
       "side_effects": [],
       "species": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -75926,6 +75945,12 @@
           "dose_unit": "мг/кг",
           "dose_value": 50.0,
           "species": "Собаки"
+        },
+        {
+          "dose_kind": "mg",
+          "dose_unit": "мг/кг",
+          "dose_value": 100.0,
+          "species": "Кошки"
         }
       ],
       "status": "conflict",
@@ -75936,7 +75961,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "в 1 мл в качестве действующих веществ: энрофлоксацина - 100 мг и колистина сульфата - 2000000 ME, а в качестве вспомогательных веществ - кислоту молочную, кислоту пропионовую, 1,2-пропиленгликоль, воду очищенную.",
       "concentration_value": 100.0,
@@ -75949,9 +75974,7 @@
       "form": "Раствор для орального применения",
       "id": 1223,
       "inn": "энрофлоксацин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Энрофлон®-К",
       "side_effects": [
         {
@@ -75998,7 +76021,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -76009,8 +76032,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -76749,10 +76772,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - тилозина тартрат, вспомогательные вещества - масло подсолнечное, эмульгатор Т-2, бета-каротин 30 %, вода для инъекций",
-      "concentration_value": 5000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -76762,7 +76785,9 @@
       "form": "Эмульсия для внутриматочного введения",
       "id": 1239,
       "inn": "тилозин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Метровит",
       "side_effects": [
         {
@@ -76801,7 +76826,7 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "",
@@ -76812,8 +76837,8 @@
           "name": "Эритромицин или тилозин"
         }
       ],
-      "volume_10kg": 0.02,
-      "volume_per_kg": 0.002,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -77081,10 +77106,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "энрофлоксацин, колистина сульфат; натрия метабисульфит, молочная кислота, вода для инъекций",
-      "concentration_value": 50.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 5.0,
@@ -77095,7 +77120,7 @@
       "id": 1244,
       "inn": "энрофлоксацин, колистин",
       "issues": [
-        "concentration_unit_iu_but_kind_mg"
+        "no_number_near_inn"
       ],
       "name": "Энроколи инъекционный",
       "side_effects": [
@@ -77190,7 +77215,7 @@
           "species": "Лошади"
         }
       ],
-      "status": "conflict",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -77368,7 +77393,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "ДВ - энрофлоксацин, колистина сульфат, вспомогательные вещества - натрия метабисульфит, молочная кислота, вода дистиллированная",
       "concentration_value": 100.0,
@@ -77381,9 +77406,7 @@
       "form": "Раствор для перорального применения",
       "id": 1247,
       "inn": "энрофлоксацин и колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Энроколи 10%",
       "side_effects": [
         {
@@ -77423,7 +77446,7 @@
           "species": "Птица"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -77434,8 +77457,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -79203,10 +79226,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "сухой экстракт зверобоя, глюкоза., натрий хлористый, аскорбиновая кислота, кальций молочнокислый (или кальций уксуснокислый),натрия карбоксиметилцеллюлоза (бланозе)=",
-      "concentration_value": 250000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -79216,7 +79239,9 @@
       "form": "Порошок для перорального применения",
       "id": 1277,
       "inn": "декстроза, натрия хлорид, кальция лактат, аскорбиновая кислота, зверобоя продырявленного травы экстракт",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Стартин-фито",
       "side_effects": [],
       "species": [
@@ -79232,7 +79257,7 @@
           "species": "КРС"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Профилактика и лечение гипо-и авитаминоза С, период искусственного вскармливания и интенсивного роста, укрепление иммунитета, стрессовые состояния, в составе комплексной терапии при отравлении препаратами железа",
@@ -79247,8 +79272,8 @@
           "name": "Карбонат кальция"
         }
       ],
-      "volume_10kg": 0.0004,
-      "volume_per_kg": 4e-05,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -80605,10 +80630,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "сера, окись цинка, салициловая к-та, лизол, скипидар, деготь, ланолин, вазелин, вода дистиллированная=",
-      "concentration_value": 10000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 3.6,
@@ -80618,7 +80643,9 @@
       "form": "Мазь для наружного применения",
       "id": 1305,
       "inn": "сера, цинка оксид",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Мазь \"Ям БК\"®",
       "side_effects": [],
       "species": [
@@ -80632,7 +80659,7 @@
           "species": "Собаки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Форма:",
@@ -80643,8 +80670,8 @@
           "name": "Суспензия цинка кортикотропина"
         }
       ],
-      "volume_10kg": 0.0029999999999999996,
-      "volume_per_kg": 0.0003,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {}
     },
     {
@@ -87585,81 +87612,6 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "iu_per_ml",
-      "concentration_source": "calc",
-      "concentration_text": "",
-      "concentration_value": 10.0,
-      "dose_basis": "per_animal",
-      "dose_kind": "fixed",
-      "dose_max": null,
-      "dose_min": null,
-      "dose_unit": "fixed",
-      "dose_value": null,
-      "form": "Раствор для инъекций",
-      "id": 1415,
-      "inn": "окситоцин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
-      "name": "Окситоцин",
-      "side_effects": [],
-      "species": [
-        "Собаки",
-        "Кошки",
-        "КРС",
-        "Свиньи",
-        "Лошади"
-      ],
-      "species_doses": [
-        {
-          "dose_kind": "fixed",
-          "dose_unit": "fixed",
-          "species": "Собаки"
-        },
-        {
-          "dose_kind": "fixed",
-          "dose_unit": "fixed",
-          "species": "Кошки"
-        },
-        {
-          "dose_kind": "fixed",
-          "dose_unit": "fixed",
-          "species": "КРС"
-        },
-        {
-          "dose_kind": "fixed",
-          "dose_unit": "fixed",
-          "species": "Свиньи"
-        },
-        {
-          "dose_kind": "fixed",
-          "dose_unit": "fixed",
-          "species": "Лошади"
-        }
-      ],
-      "status": "unknown",
-      "unofficial_protocols": [
-        {
-          "description": "",
-          "name": "Окситоцин"
-        }
-      ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
-      "withdrawal": {
-        "notes": "Немедленное использование молока после введения - ОК",
-        "products": {
-          "КРС": {
-            "milk": 0
-          },
-          "МРС": {
-            "milk": 0
-          }
-        }
-      }
-    },
-    {
-      "admin_unit": "мл",
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "изготовлена из живой культуры Yersinia pestis линии НИИЭГ с добавлением стабилизатора: сахарозы, желатина и тиомочевины=",
@@ -88609,7 +88561,8 @@
       "side_effects": [],
       "species": [
         "Лошади",
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -89897,7 +89850,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 1 мл содержит в качестве действующих веществ: энрофлоксацин - 100 мг, колистин (в форме колистина сульфата) - 10⁶ МЕ, а также вспомогательные вещества: синтанол, бензиловый спирт, натрия метабисульфит, молочную кислоту, воду очищенную.",
       "concentration_value": 100.0,
@@ -89910,9 +89863,7 @@
       "form": "Раствор для приема внутрь",
       "id": 1449,
       "inn": "энрофлоксацин, колистин",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Энростин®",
       "side_effects": [
         {
@@ -89952,7 +89903,7 @@
           "species": "Птица"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Эти фторхинолоны являются средством первого выбора при лечении простатита и менингита благодаря их способности проникать через гематопростатический и 1 В «Перечне OIE противомикробных веществ, имеющих важное значение для ветеринарии» указано, что фторхинолоны (в сочетании с цефалоспоринами 3-го и 4-",
@@ -89963,8 +89914,8 @@
           "name": "Энрофлоксацин или марбофлоксацин"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 1.0,
+      "volume_per_kg": 0.1,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -91046,10 +90997,10 @@
       "concentration_value": 4.0,
       "dose_basis": "per_animal",
       "dose_kind": "fixed",
-      "dose_max": 10.0,
-      "dose_min": 5.0,
+      "dose_max": null,
+      "dose_min": null,
       "dose_unit": "fixed",
-      "dose_value": 10.0,
+      "dose_value": null,
       "form": "Порошок для наружного применения",
       "id": 1465,
       "inn": "перметрин",
@@ -92710,7 +92661,8 @@
       "name": "Цитодерм капли ушные противогрибковые+",
       "side_effects": [],
       "species": [
-        "Собаки"
+        "Собаки",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -92912,7 +92864,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "полыни горькой травы - 20 г, спирта этилового 70 % - достаточное количество для получения 100 мл препарата.",
-      "concentration_value": 20000.0,
+      "concentration_value": 200.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -93279,10 +93231,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Раствор для наружного применения. Содержит в одной комплект-упаковке в качестве действующих веществ 2,5 щавелевой кислоты и 7,2 г тимола (для приготовления раствора объемом 50 мл) или 5,0 г щавелевой кислоты и 14,4 г тимола (для приготовления раствора объемом 100 мл), а в качестве вспомогательных веществ - эфирное масло пихты, эфирное масло кориандра, изопропиловый спирт и диметилсульфоксид.",
-      "concentration_value": 7200.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -93292,7 +93244,9 @@
       "form": "Раствор для наружного применения",
       "id": 1501,
       "inn": "тимол, щавелевая кислота",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Бисанар® для возгонки",
       "side_effects": [],
       "species": [
@@ -95043,7 +94997,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 100 г в качестве действующего вещества содержит 60 г диазинона (фосфорорганическое соединение 0,0-диэтил-0-(2- изопропил-4-метилпиримидил-6)тиофосфат), в качестве вспомогательных компонентов неонол, масло соевое, отдушка (бутилацетат или отдушка «Дыня мускатная») и керосин.",
-      "concentration_value": 60000.0,
+      "concentration_value": 600.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -95972,7 +95926,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "Варроадез в качестве действующих веществ в 1 пластине содержит: амитраз - 6,85 мг, эфирное масло кориандра - 80 мг, а в качестве вспомогательных веществ - этилцелозольв, шпон лущеный.",
-      "concentration_value": 6.85,
+      "concentration_value": 200.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -96560,7 +96514,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 100 г содержит в качестве действующих веществ 10 г диметилсульфоксида и 3 г калия йодида, а в качестве вспомогательных веществ натрия тиосульфат, поливинилпирролидон, твердый жир тип А, эмульгатор и воду очищенную.",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -96607,7 +96561,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "ДВ - буковый деготь 20%, вспомогательные компоненты - этилацетат и этанол денатурированный бензином",
-      "concentration_value": 20000.0,
+      "concentration_value": 200.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -97672,7 +97626,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В качестве действующего вещества в 100 мл содержит экстракт прополиса - 5,0 г, а в качестве вспомогательных веществ: натрий-карбоксиметилцеллюлозу очищенную, камедь конжаковую, глюкозу и воду очищенную.",
-      "concentration_value": 5000.0,
+      "concentration_value": 50.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -98045,10 +97999,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "в 1 ООО г содержит в Качестве действующего вещества мадурамиц аммония - 10 г, а в качестве вспомогательных веществ бензиловый спирт “50 размолотую сердцевину початка кукурузы - до 1 ООО г",
-      "concentration_value": 10000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 6.0,
@@ -98058,7 +98012,9 @@
       "form": "Порошок для перорального применения",
       "id": 1579,
       "inn": "мадурамицин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Цигро",
       "side_effects": [],
       "species": [
@@ -98074,7 +98030,7 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Цигро инструкция по применению, состав, показания, противопоказания, условия хранения, отзывы – порошок для перорального применения - справочник препаратов и лекарств Видаль Расширенный поиск Справочник лекарственных средств СПРАВОЧНИК ЛЕКАРСТВЕННЫХ СРЕДСТВ Расширенный поиск Препараты Медицинская эн",
@@ -98085,8 +98041,8 @@
           "name": "ЦИГРО инструкция по применению, состав, показания, противопоказания, срок годности, условия хранения, побочные эффекты, отзывы – порошок - справочник препаратов и лекарств Видаль"
         }
       ],
-      "volume_10kg": 0.005,
-      "volume_per_kg": 0.0005,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "Ионофорный кокцидиостатик для птиц.",
         "products": {
@@ -98102,7 +98058,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "ДВ - масло камфорное 10 г в 100 мл; вспомогательные компоненты - масло подсолнечное",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -98307,7 +98263,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "в 100 мл в качестве действующих веществ глюкозу - 20 г, этиловый спирт - 15 г, аскорбиновую кислоту - 0,5 г, а в качестве вспомогательного вещества воду для инъекций до 100 мл.",
-      "concentration_value": 20000.0,
+      "concentration_value": 200.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -99278,10 +99234,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - ихтиол, глюкоза, аскорбиновая кислота, вспомогательные вещества - этиловый спирт и вода для инъекций",
-      "concentration_value": 3500.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -99291,7 +99247,9 @@
       "form": "Раствор для инъекций",
       "id": 1599,
       "inn": "ихтиол, глюкоза, аскорбинавая кислота, этанол",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Ихтиглювит",
       "side_effects": [],
       "species": [
@@ -99376,7 +99334,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "в 1 кг в качестве действующего вещества содержит левамизола гидрохлорид - 100 г, а также вспомогательные вещества: полиэтиленгликоль-400 (ПЭГ-9), пшеницу дробленую.",
-      "concentration_value": 100000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.75,
@@ -99428,8 +99386,8 @@
           "name": "Левамизол"
         }
       ],
-      "volume_10kg": 0.0010624999999999999,
-      "volume_per_kg": 0.00010625,
+      "volume_10kg": 1.0625,
+      "volume_per_kg": 0.10625,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -102608,10 +102566,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Выпускают в двух дозировках: 90 г и 120 г, которые содержат в 1 кг в качестве действующего вещества цинк-бацитрацин - 90 г и 120 г соответственно, а в качестве вспомогательных веществ: соль пищевую, мел и культуральную среду - до 1 кг.",
-      "concentration_value": 90000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 18.0,
@@ -102621,7 +102579,9 @@
       "form": "Порошок для приёма внутрь",
       "id": 1647,
       "inn": "бацитрацин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "БАЦИЛИХИН®",
       "side_effects": [],
       "species": [
@@ -102643,7 +102603,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Форма: св.-коричн. порошок",
@@ -102654,8 +102614,8 @@
           "name": "БАЦИЛИХИН 90 И 120 инструкция по применению, состав, показания, противопоказания, условия хранения, отзывы – порошок для орального применения - справочник препаратов и лекарств Видаль"
         }
       ],
-      "volume_10kg": 0.0016666666666666666,
-      "volume_per_kg": 0.00016666666666666666,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {}
     },
     {
@@ -103607,7 +103567,7 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
+      "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "порошок для орального применения, содержит в 1 г в качестве действующих веществ китасамицина тартрат - 30 мг, триметоприм - 45 мг, сульфадиазин - 160 мг, парацетамол - 50 мг, витамин С (кислота аскорбиновая) - 25 мг, витамин А (ретинола ацетат) - 4 тыс. ME, а в качестве вспомогательного вещества лактозу.",
       "concentration_value": 30.0,
@@ -103620,9 +103580,7 @@
       "form": "Порошок для орального применения",
       "id": 1661,
       "inn": "китасамицин, триметоприм, сульфадиазин, парацетамол, кислота аскорбиновая, ретинол",
-      "issues": [
-        "concentration_unit_iu_but_kind_mg"
-      ],
+      "issues": [],
       "name": "Пульмокит®",
       "side_effects": [],
       "species": [
@@ -103657,7 +103615,7 @@
           "species": "Птица"
         }
       ],
-      "status": "conflict",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "Профилактика и лечение гипо-и авитаминоза С, период искусственного вскармливания и интенсивного роста, укрепление иммунитета, стрессовые состояния, в составе комплексной терапии при отравлении препаратами железа",
@@ -103672,8 +103630,8 @@
           "name": "Транексамовая кислота"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 2.5,
+      "volume_per_kg": 0.25,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -104447,10 +104405,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "окситетрациклин в форме гидрохлорида; глюкоза",
-      "concentration_value": 50000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -104460,7 +104418,9 @@
       "form": "Порошок для перорального применения",
       "id": 1675,
       "inn": "окситетрациклин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Терраветин-500",
       "side_effects": [],
       "species": [
@@ -104521,15 +104481,15 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "",
           "name": "Окситетрациклин"
         }
       ],
-      "volume_10kg": 0.002,
-      "volume_per_kg": 0.0002,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -105031,7 +104991,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "в 100 г в качестве действующего вещества содержит тетрациклина гидрохлорид - 3 г, а в качестве вспомогательных веществ -церезин, парафин, ланолин и вазелин.",
-      "concentration_value": 3000.0,
+      "concentration_value": 30.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 20.0,
@@ -105109,8 +105069,8 @@
           "name": "Тетрациклин"
         }
       ],
-      "volume_10kg": 0.03333333333333333,
-      "volume_per_kg": 0.0033333333333333335,
+      "volume_10kg": 3.333333333333333,
+      "volume_per_kg": 0.3333333333333333,
       "withdrawal": {
         "notes": "Широкоспектральный тетрациклин.",
         "products": {
@@ -105137,7 +105097,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "содержит в 100 г в качестве действующего вещества масло пихтовое - 10 г, а в качестве вспомогательных веществ - ланолин, вазелин медицинский или вазелин ветеринарный.",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -105180,7 +105140,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "раствор для аэрозольного применения, содержит в качестве действующего вещества натр едкий - 3 %, а в качестве вспомогательного вещества триэтиленгликоль.",
-      "concentration_value": 3000.0,
+      "concentration_value": 30.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -105303,7 +105263,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "содержит в 100 г в качестве действующего вещества серу - 33 г, а в качестве вспомогательного вещества: вазелин медицинский или вазелин ветеринарный.",
-      "concentration_value": 33000.0,
+      "concentration_value": 330.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -105600,7 +105560,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "в 100 г в качестве действующих веществ содержит: йод - 5,0 г, лидокаин - 1,5 г, молочную кислоту - 2,0 г, салициловую кислоту - 5,0 г и вспомогательные вещества - калий йодистый, ланолин и вазелин.",
-      "concentration_value": 5000.0,
+      "concentration_value": 50.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 6.0,
@@ -105659,8 +105619,8 @@
           "name": "Транексамовая кислота"
         }
       ],
-      "volume_10kg": 0.004,
-      "volume_per_kg": 0.0004,
+      "volume_10kg": 0.4,
+      "volume_per_kg": 0.04,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -105730,7 +105690,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "содержит в качестве действующего вещества альбендазол -10%, а в качестве вспомогательного вещества цеолит (или мел) - до 100%",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 9.0,
@@ -105830,8 +105790,8 @@
       ],
       "status": "ok",
       "unofficial_protocols": [],
-      "volume_10kg": 0.0075,
-      "volume_per_kg": 0.00075,
+      "volume_10kg": 0.75,
+      "volume_per_kg": 0.075,
       "withdrawal": {
         "notes": "Не беременным!",
         "products": {
@@ -106174,7 +106134,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "раствор для аэрозольного применения, содержит в качестве действующего вещества йод - 4%, а в качестве вспомогательных веществ: калий йодистый, калий йодновато-кислый, соляную кислоту и триэтиленгликоль.",
-      "concentration_value": 4000.0,
+      "concentration_value": 40.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -106490,7 +106450,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "раствор для наружного применения, йод однохлористый содержит в качестве действующих веществ йод однохлористый - 3% и хлористоводородную кислоту - 30%, а в качестве вспомогательного вещества - воду.",
-      "concentration_value": 3000.0,
+      "concentration_value": 30.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -107226,10 +107186,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Комбинированный лекарственный препарат, содержащий в одной комплект-упаковке действующие вещества:натрий хлористый, аскорбиновую кислоту, глюкозу, поливинилпирролидон, аминоуксусную кислоту; вспомогательные вещества: калий хлористый, кальций молочнокислый (или кальций уксуснокислый). Общая масса одной комплект- упаковки составляет 49,7 г или 248,5 г, или 497 г. (количественный состав см. инструкцию).",
-      "concentration_value": 50000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -107239,7 +107199,9 @@
       "form": "Порошок для перорального применения",
       "id": 1721,
       "inn": "натрия хлорид, аскорбиновая кислота, декстроза, повидон, глицин",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Лерсин®",
       "side_effects": [],
       "species": [
@@ -107255,7 +107217,7 @@
           "species": "КРС"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Профилактика и лечение гипо-и авитаминоза С, период искусственного вскармливания и интенсивного роста, укрепление иммунитета, стрессовые состояния, в составе комплексной терапии при отравлении препаратами железа",
@@ -107270,8 +107232,8 @@
           "name": "Ацетилсалициловая кислота"
         }
       ],
-      "volume_10kg": 0.002,
-      "volume_per_kg": 0.0002,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -107330,10 +107292,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Линимент синтомицина 1%, 5%, 10% содержит в 100 г в качестве действующего вещества соответственно 1 г или 5 г, или 10 г синтомицина, а в качестве вспомогательных веществ: масло касторовое, натрий карбоксиметилцеллюлозу (или бланозе), эмульгатор, сорбиновую кислоту и воду дистиллированную.",
-      "concentration_value": 10000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 38.0,
@@ -107343,7 +107305,9 @@
       "form": "Линимент для наружного применения",
       "id": 1723,
       "inn": "хлорамфеникол",
-      "issues": [],
+      "issues": [
+        "inn_not_found"
+      ],
       "name": "Линимент синтомицина 1%, 5%, 10%",
       "side_effects": [],
       "species": [
@@ -107371,15 +107335,15 @@
           "species": "Птица"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "",
           "name": "Хлорамфеникол"
         }
       ],
-      "volume_10kg": 0.0316667,
-      "volume_per_kg": 0.00316667,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "АБСОЛЮТНО ЗАПРЕЩЁН для пищевых животных во всём мире! Только для непродуктивных.",
         "products": {
@@ -108320,7 +108284,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "содержит в 100 г в качестве действующего вещества живицу сосновую - 20 г, а в качестве вспомогательных веществ: воск пчелиный или вощину, мел химически осажденный и масло индустриальное.",
-      "concentration_value": 20000.0,
+      "concentration_value": 200.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -109322,10 +109286,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Мазь салициловая 2%, 5%, 10% в 100 г в качестве действующего вещества содержит соответственно 2 г, 5 г или 10 г салициловой кислоты, а в качестве вспомогательного вещества вазелин медицинский или вазелин ветеринарный.",
-      "concentration_value": 2000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 1.2,
@@ -109335,7 +109299,9 @@
       "form": "Мазь для наружного применения",
       "id": 1754,
       "inn": "салициловая кислота",
-      "issues": [],
+      "issues": [
+        "unit_mismatch"
+      ],
       "name": "Мазь салициловая 2%, 5%, 10%",
       "side_effects": [],
       "species": [
@@ -109351,7 +109317,7 @@
           "species": "Собаки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Профилактика и лечение гипо-и авитаминоза С, период искусственного вскармливания и интенсивного роста, укрепление иммунитета, стрессовые состояния, в составе комплексной терапии при отравлении препаратами железа",
@@ -109366,8 +109332,8 @@
           "name": "Транексамовая кислота"
         }
       ],
-      "volume_10kg": 0.005,
-      "volume_per_kg": 0.0005,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -111105,7 +111071,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "содержит в 100 г в качестве действующих веществ серу - 5 г и дёготь - 5 г, а в качестве вспомогательного вещества - вазелин.",
-      "concentration_value": 5000.0,
+      "concentration_value": 50.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -111430,7 +111396,8 @@
         "Собаки",
         "КРС",
         "Свиньи",
-        "Птица"
+        "Птица",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -111440,6 +111407,12 @@
           "dose_unit": "мг/кг",
           "dose_value": 1.0,
           "species": "Собаки"
+        },
+        {
+          "dose_kind": "mg",
+          "dose_unit": "мг/кг",
+          "dose_value": 1.0,
+          "species": "Кошки"
         }
       ],
       "status": "ok",
@@ -113765,7 +113738,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "100 г в качестве действующего вещества содержит 10 г камфоры, а в качестве вспомогательных веществ - ланолин и вазелин.",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -114419,7 +114392,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "Мазь для наружного применения. Мазь цинковая 10 % в 100 г в качестве действующего вещества содержит цинка оксид - 10 г, в качестве вспомогательного вещества вазелин - 90 г.",
-      "concentration_value": 10000.0,
+      "concentration_value": 100.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 3.6,
@@ -114456,8 +114429,8 @@
           "name": "Суспензия цинка кортикотропина"
         }
       ],
-      "volume_10kg": 0.0029999999999999996,
-      "volume_per_kg": 0.0003,
+      "volume_10kg": 0.3,
+      "volume_per_kg": 0.03,
       "withdrawal": {}
     },
     {
@@ -114465,7 +114438,7 @@
       "concentration_kind": "mg_per_ml",
       "concentration_source": "calc",
       "concentration_text": "В 100 г порошка содержится в качестве действующего вещества 4 г флорфеникола, а в качестве вспомогательных веществ - пропиленгликоль и мел.",
-      "concentration_value": 4000.0,
+      "concentration_value": 40.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 18.0,
@@ -114518,8 +114491,8 @@
           "name": "Флорфеникол"
         }
       ],
-      "volume_10kg": 0.0375,
-      "volume_per_kg": 0.00375,
+      "volume_10kg": 3.75,
+      "volume_per_kg": 0.375,
       "withdrawal": {
         "notes": "Длительный срок! Планировать заранее.",
         "products": {
@@ -116078,7 +116051,8 @@
       ],
       "species": [
         "Собаки",
-        "Птица"
+        "Птица",
+        "Кошки"
       ],
       "species_doses": [
         {
@@ -120194,10 +120168,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "iu_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "Препарат в качестве действующего вещества содержит бензилпенициллина натриевую соль - не менее 1650 ЕД/мг (в пересчете на сухое вещество).",
-      "concentration_value": 1000000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "iu",
       "dose_max": 19200.0,
@@ -120208,7 +120182,8 @@
       "id": 1946,
       "inn": "бензилпенициллин",
       "issues": [
-        "dose_unit_from_notes"
+        "dose_unit_from_notes",
+        "no_volume_basis"
       ],
       "name": "Бензилпенициллина натриевая соль для инъекций",
       "side_effects": [],
@@ -120251,7 +120226,7 @@
           "species": "Собаки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Антибиотик группы биосинтетических пенициллинов.",
@@ -120262,8 +120237,8 @@
           "name": "Ампициллин или бензилпенициллин"
         }
       ],
-      "volume_10kg": 0.16,
-      "volume_per_kg": 0.016,
+      "volume_10kg": null,
+      "volume_per_kg": null,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -122942,10 +122917,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "в 100 г в качестве действующих веществ содержит стрептоцид - 40 г, метилурацил - 5 г, ксероформ - 5 г и вспомогательное вещество - тальк.",
-      "concentration_value": 40000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -122955,7 +122930,9 @@
       "form": "Порошок для наружного применения",
       "id": 1987,
       "inn": "сульфаниламид, диоксометилтетрагидропиримидин, трибромфенолят висмута основной с окисью висмута",
-      "issues": [],
+      "issues": [
+        "inn_not_found"
+      ],
       "name": "Тетрацилин",
       "side_effects": [],
       "species": [
@@ -125548,10 +125525,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "mg_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "витамины А, Дз. Е, К,. группы В, С, вспомогательные компоненты- лимонная кислота, бикарбонат калия, эмульгатор полисорбат-80=",
-      "concentration_value": 1000000.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "ml",
       "dose_max": 0.1,
@@ -125561,7 +125538,9 @@
       "form": "Порошок для орального применения",
       "id": 2026,
       "inn": "ретинола ацетат, кальцитриол, альфа-токоферол, тиамин, рибофлавин, никотинамид, пантотеновая кислота, пиридоксин, цианокобаламин, менадион, аскорбиновая кислота, биотин, фолиевая кислота",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Супервитасол",
       "side_effects": [],
       "species": [
@@ -125591,7 +125570,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "ok",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Профилактика и лечение гипо-и авитаминоза С, период искусственного вскармливания и интенсивного роста, укрепление иммунитета, стрессовые состояния, в составе комплексной терапии при отравлении препаратами железа",
@@ -127180,10 +127159,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "conflict",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "доксициклина хиклат, колистина сульфат; лактоза",
-      "concentration_value": 50.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -127194,7 +127173,7 @@
       "id": 2048,
       "inn": "доксициклин, колистин",
       "issues": [
-        "concentration_unit_iu_but_kind_mg"
+        "no_number_near_inn"
       ],
       "name": "Авидокс",
       "side_effects": [
@@ -127260,7 +127239,7 @@
           "species": "КРС"
         }
       ],
-      "status": "conflict",
+      "status": "unknown",
       "unofficial_protocols": [
         {
           "description": "Антибиотик группы тетрациклинов. Обладает широким спектром антибактериального действия. Эффективен в отношении риккетсий, микоплазмоза, хламидиоза.",
@@ -130316,10 +130295,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - хлорофос, вспомогательные компоненты - этилцеллозольв",
-      "concentration_value": 12.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -130329,7 +130308,9 @@
       "form": "Раствор для наружного применения",
       "id": 2094,
       "inn": "хлорофос",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Антиовод",
       "side_effects": [],
       "species": [
@@ -132692,10 +132673,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "iu_per_ml",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "смесь токсинов штаммов Clostridium perfringens типов В (С) и Д, Clostridium oedematiens и бактериальных клеток штамма Clostridium septicum, инактивированных формалином и осажденных гидратом окиси алюминия",
-      "concentration_value": 1.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "iu",
       "dose_max": null,
@@ -132705,7 +132686,9 @@
       "form": "Суспензия для инъекций",
       "id": 2132,
       "inn": "Поливалентный анатоксин против клостридиозов овец инактивированный",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "\"Антокс\"",
       "side_effects": [],
       "species": [
@@ -132905,10 +132888,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "бета-каротин, токоферол, и вспомогательные компоненты: консервант бензиловый спирт, эмульгато солютол НS 15, изопропил миристат, вода для инъекций=",
-      "concentration_value": null,
+      "concentration_value": 10.0,
       "dose_basis": "per_kg",
       "dose_kind": "ml",
       "dose_max": 0.01,
@@ -132918,9 +132901,7 @@
       "form": "Раствор для инъекций",
       "id": 2135,
       "inn": "бета-каротин",
-      "issues": [
-        "no_number_near_inn"
-      ],
+      "issues": [],
       "name": "Карофертин",
       "side_effects": [],
       "species": [
@@ -132933,7 +132914,7 @@
           "species": "КРС"
         }
       ],
-      "status": "unknown",
+      "status": "ok",
       "unofficial_protocols": [],
       "volume_10kg": 0.1,
       "volume_per_kg": 0.01,
@@ -133055,10 +133036,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "хлорофос; спирт изопропиловый, масло облепиховое",
-      "concentration_value": 12.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -133068,7 +133049,9 @@
       "form": "Раствор для наружного применения",
       "id": 2137,
       "inn": "хлорофос",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Микодемоцид",
       "side_effects": [],
       "species": [
@@ -134595,10 +134578,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "глюкоза - 20% и спирт этиловый ректификованный - 15%, а в качестве вспомогательного компонента - воду для инъекций.",
-      "concentration_value": 20.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -134608,7 +134591,9 @@
       "form": "Раствор для инъекций",
       "id": 2162,
       "inn": "декстроза, этанол",
-      "issues": [],
+      "issues": [
+        "inn_not_found"
+      ],
       "name": "Глюкэтин",
       "side_effects": [],
       "species": [
@@ -137389,10 +137374,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "ацетилсалициловая кислота, безводный карбонат кальция=",
-      "concentration_value": null,
+      "concentration_value": 700.0,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 12.0,
@@ -137402,9 +137387,7 @@
       "form": "Порошок для орального введения",
       "id": 2213,
       "inn": "ацетилсалициловая кислота",
-      "issues": [
-        "no_number_near_inn"
-      ],
+      "issues": [],
       "name": "Фебрин Порцино",
       "side_effects": [],
       "species": [
@@ -137439,7 +137422,7 @@
           "species": "Лошади"
         }
       ],
-      "status": "unknown",
+      "status": "ok",
       "unofficial_protocols": [
         {
           "description": "НПВС. Оказывает противовоспалительное, анальгезирующее и жаропонижающее действие, а также угнетает агрегацию тромбоцитов.",
@@ -137454,8 +137437,8 @@
           "name": "Транексамовая кислота"
         }
       ],
-      "volume_10kg": null,
-      "volume_per_kg": null,
+      "volume_10kg": 0.14285714285714285,
+      "volume_per_kg": 0.014285714285714285,
       "withdrawal": {
         "notes": "",
         "products": {
@@ -139619,10 +139602,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "в качестве действующих веществ содержит: тиосульфат натрия -17,8%, сухое снятое молоко - 10%, лимонную кислоту - 9 %, карбонат натрия - 2%, гидрокарбонат натрия - 18%, полиэтиленгликоль (ПЭГ 6000) - 5% , голубой краситель Patent Blue (Е131) - 2 %, а в качестве вспомогательных компонентов - лактозу - до 100%",
-      "concentration_value": 17.8,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": 14.4,
@@ -139632,7 +139615,9 @@
       "form": "Гранулы для приготовления раствора для перорального применения",
       "id": 2251,
       "inn": "тиосульфат натрия, лимонная кислота, карбонат натрия, гидрокарбонат натрия, полиэтиленгликоль",
-      "issues": [],
+      "issues": [
+        "unit_mismatch"
+      ],
       "name": "АвиБлю",
       "side_effects": [],
       "species": [
@@ -140492,10 +140477,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "низкомолекулярные пептиды; вода для инъекций=",
-      "concentration_value": null,
+      "concentration_value": 1.0,
       "dose_basis": "per_kg",
       "dose_kind": "ml",
       "dose_max": 0.1,
@@ -140505,9 +140490,7 @@
       "form": "Раствор для инъекций",
       "id": 2266,
       "inn": "низкомолекулярные пептиды",
-      "issues": [
-        "no_number_near_inn"
-      ],
+      "issues": [],
       "name": "Нуклеопептид",
       "side_effects": [],
       "species": [
@@ -140538,7 +140521,7 @@
           "species": "Кошки"
         }
       ],
-      "status": "unknown",
+      "status": "ok",
       "unofficial_protocols": [],
       "volume_10kg": 1.0,
       "volume_per_kg": 0.1,
@@ -142769,10 +142752,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - диазинон, вспомогательные вещества - краситель, отдушка парфюмерная, полимер сэвилен=",
-      "concentration_value": 15.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -142782,7 +142765,9 @@
       "form": "Инсектоакарицидный ошейник",
       "id": 2299,
       "inn": "диазинон",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Ошейник против блох и клещей ДокторZOO",
       "side_effects": [],
       "species": [
@@ -142904,10 +142889,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - флавоноиды и другие биологически активные вещества из березовых почек, вспомогательное вещество - спирт этиловый 90%=",
-      "concentration_value": 90.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -142917,7 +142902,9 @@
       "form": "Настойка для перорального и наружного применения",
       "id": 2302,
       "inn": "березовые почки",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Настойка березовых почек",
       "side_effects": [],
       "species": [
@@ -142949,10 +142936,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - флавоноиды боярышника, вспомогательное вещество - спирт этиловый 65%=",
-      "concentration_value": 65.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -142962,7 +142949,9 @@
       "form": "Настойка для перорального применения",
       "id": 2303,
       "inn": "плоды боярышника",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Настойка боярышника",
       "side_effects": [],
       "species": [
@@ -143029,10 +143018,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - капсанциноиды, вспомогательное вещество - спирт этиловый 65%=",
-      "concentration_value": 65.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -143042,7 +143031,9 @@
       "form": "Настойка для наружного применения",
       "id": 2305,
       "inn": "плоды перца стручкового",
-      "issues": [],
+      "issues": [
+        "inn_not_found"
+      ],
       "name": "Настойка перца стручкового",
       "side_effects": [],
       "species": [
@@ -146156,10 +146147,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - фурациллин 0,31%, вспомогательные компоненты - этоний, диметилсульфоксид, спирт изопропиловый или этиловый, глицерин или 1,2-пропиленгликоль, полиэтиленгликоль",
-      "concentration_value": 0.31,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -146169,7 +146160,9 @@
       "form": "Раствор для наружного применения",
       "id": 2357,
       "inn": "фурацилин, этоний",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Ранозоль",
       "side_effects": [],
       "species": [
@@ -146512,10 +146505,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "ДВ - диазинон, вспомогательные вещества - эмульгатор Ньюкалген 2720S75 (смесь - полиоксиэтиленовое касторовое масло, полиоксиэтиленовый эфир, алкилбензольный сульфонат кальция, ароматический углеводород), стабилизатор - эпоксидированное соевое масло, растворитель индузол (петролейный углевлеводород)",
-      "concentration_value": 60.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -146525,7 +146518,9 @@
       "form": "Раствор для наружного применения",
       "id": 2364,
       "inn": "диазинон",
-      "issues": [],
+      "issues": [
+        "no_number_near_inn"
+      ],
       "name": "Диазинон-Евровет",
       "side_effects": [],
       "species": [
@@ -147209,10 +147204,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "percent",
-      "concentration_source": "calc",
+      "concentration_kind": "unknown",
+      "concentration_source": "none",
       "concentration_text": "гексацианоферрат железа-калия KxFey[Fe(CN)6] до 100%",
-      "concentration_value": 100.0,
+      "concentration_value": null,
       "dose_basis": "per_kg",
       "dose_kind": "mg",
       "dose_max": null,
@@ -147222,7 +147217,9 @@
       "form": "Порошок",
       "id": 2378,
       "inn": "FERROCINUM",
-      "issues": [],
+      "issues": [
+        "inn_not_found"
+      ],
       "name": "Ферроцин",
       "side_effects": [],
       "species": [
@@ -148834,10 +148831,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "",
-      "concentration_value": null,
+      "concentration_value": 100.0,
       "dose_basis": "per_animal",
       "dose_kind": "fixed",
       "dose_max": null,
@@ -149079,10 +149076,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "",
-      "concentration_value": null,
+      "concentration_value": 100.0,
       "dose_basis": "per_animal",
       "dose_kind": "fixed",
       "dose_max": null,
@@ -149179,10 +149176,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "",
-      "concentration_value": null,
+      "concentration_value": 20.0,
       "dose_basis": "per_animal",
       "dose_kind": "fixed",
       "dose_max": null,
@@ -149321,10 +149318,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "",
-      "concentration_value": null,
+      "concentration_value": 5.0,
       "dose_basis": "per_animal",
       "dose_kind": "fixed",
       "dose_max": null,
@@ -149899,10 +149896,10 @@
     },
     {
       "admin_unit": "мл",
-      "concentration_kind": "unknown",
-      "concentration_source": "none",
+      "concentration_kind": "mg_per_ml",
+      "concentration_source": "calc",
       "concentration_text": "",
-      "concentration_value": null,
+      "concentration_value": 300.0,
       "dose_basis": "per_animal",
       "dose_kind": "fixed",
       "dose_max": null,
@@ -194659,8 +194656,8 @@
     "advanced/side_effects.json": "6c6cfbb36050ece6e6690948a18cf9495ddce30ba41d1d66aff66566694ff2d8",
     "advanced/withdrawal_by_product.json": "1f05592aadd81b84467566e3b0bbc1d9ca4edf2a6c298363ab5b88e179edcd56",
     "dosage_database.json": "c5d89b2ebd100abf92d9f5669e9be6bcea3bf79eca299f418394285a310987ff",
-    "drugs_calc.json": "03ed4e8d8e7689c316eef96fa47cc514538b1233bfc8f2daa4b79ea980ac7358",
-    "drugs_registry.json": "ecaaf337e628722fc20212a08a7c4f5080c481176ee3f01c7aef3407e2806177",
+    "drugs_calc.json": "f192921fa797a0c9b2bcd2edfe1ed2da77219f5de238b8c670d313d6c4b797fa",
+    "drugs_registry.json": "adb2866b964d9d66143fbc3d75515ac6190da0ad8ae9d02a894e8b92212872e1",
     "unofficial_protocols.json": "d91122704cde90d84f7bae2cb7a66325e112a65d6f282db362a00a6f54f9a708"
   }
 }
