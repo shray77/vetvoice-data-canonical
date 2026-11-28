@@ -3,7 +3,15 @@ from __future__ import annotations
 import re
 
 from .model import ConcentrationResult
-from .units import clean_text, detect_concentration_unit, is_iu_word, last_number_in_token, parse_loose_number
+from .units import (
+    clean_text,
+    detect_concentration_unit,
+    INN_ALIASES,
+    is_iu_word,
+    is_placeholder_inn,
+    last_number_in_token,
+    parse_loose_number,
+)
 
 # Longest alternatives first so "мг" is not eaten by a shorter token.
 _TOKEN_RE = re.compile(
@@ -36,6 +44,11 @@ def _inn_variants(inn: str) -> list[str]:
     for word in re.split(r"[,\s()]+", full):
         if len(word) >= 4 and word not in variants:
             variants.append(word)
+    normalized = full.strip()
+    for word in list(variants):
+        for alias in INN_ALIASES.get(word, ()):
+            if alias not in variants:
+                variants.append(alias)
     return variants
 
 
@@ -55,11 +68,22 @@ def extract_concentration(
         return ConcentrationResult(issues=("no_composition",))
 
     lower = text.lower()
+    if is_placeholder_inn(inn):
+        return ConcentrationResult(issues=("no_inn",))
     variants = _inn_variants(inn or "")
     positions: list[tuple[int, int]] = []
     for variant in variants:
         for match in re.finditer(re.escape(variant), lower):
             positions.append((match.start(), match.end()))
+    if not positions:
+        # Russian compositions inflect the INN: «клавулановую» for
+        # «клавулановая», «амоксициллина» for «амоксициллин».
+        for variant in variants:
+            prefix = variant[:8] if len(variant) >= 8 else variant
+            if len(prefix) < 3:
+                continue
+            for match in re.finditer(r"\b" + re.escape(prefix) + r"[а-яёa-z]*", lower):
+                positions.append((match.start(), match.end()))
     if not positions:
         return ConcentrationResult(issues=("inn_not_found",))
 
@@ -87,7 +111,10 @@ def extract_concentration(
                 distance = tok_start - inn_end
             else:
                 continue
-            if ";" in between or distance > 90:
+            # A comma followed by a space separates substances in the registry
+            # (numbers inside one value use comma without a space).
+            enumeration = between.count(",") >= 2 and bool(re.fullmatch(r"[\s\d,]+", between))
+            if ";" in between or (", " in between and not enumeration) or distance > 90:
                 continue
             candidates.append((distance, token, between))
 

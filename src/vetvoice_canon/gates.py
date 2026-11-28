@@ -63,6 +63,10 @@ def run_gates(records: Iterable[CanonicalDrug]) -> list[Issue]:
                 )
             )
 
+        if "no_inn" in raw:
+            # Placeholder INN in the source; there is nothing to be ambiguous about.
+            continue
+
         if "foreign_substance_near_inn" in raw or "unit_mismatch" in raw:
             issues.append(
                 Issue(

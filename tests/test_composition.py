@@ -8,10 +8,10 @@ def test_own_iu_compound_beats_foreign_mg():
     assert not result.issues
 
 
-def test_mixed_units_near_inn_fail_closed():
+def test_own_substance_after_comma_wins():
     result = extract_concentration("ретинол 30000 ME, токоферол 20 мг", "токоферол", "mg")
-    assert result.value is None
-    assert "foreign_substance_near_inn" in result.issues
+    assert result.value == 20
+    assert result.kind == "mg_per_ml"
 
 
 def test_foreign_iu_marker_fails_closed():
@@ -29,6 +29,26 @@ def test_nbsp_thousands_from_real_registry_record():
 def test_enumeration_dose_uses_attached_number():
     result = extract_concentration("трилостан 10, 30, 60 мг в капсуле", "трилостан", "mg")
     assert result.value == 60
+
+
+def test_inn_alias_maps_retinol_to_vitamin_a():
+    result = extract_concentration("витамин А (30000 МЕ/см3), витамин Е 20 мг", "ретинол", "iu")
+    assert result.value == 30_000
+
+
+def test_placeholder_inn_is_not_reported_as_missing_substance():
+    result = extract_concentration("АСД фракция 3 содержит 1,2% кислот", "отсутствует", "mg")
+    assert result.value is None
+    assert result.issues == ("no_inn",)
+
+
+def test_inflected_inn_form_is_matched():
+    result = extract_concentration(
+        "амоксициллин (200 мг), клавулановую кислоту (50 мг), преднизолон 10 мг",
+        "клавулановая кислота",
+        "mg",
+    )
+    assert result.value == 50
 
 
 def test_iu_per_gram_keeps_gram_as_admin_unit():

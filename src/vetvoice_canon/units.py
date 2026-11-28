@@ -106,6 +106,39 @@ def detect_concentration_unit(text: str | None) -> tuple[str, str]:
     return "unknown", "мл"
 
 
+INN_ALIASES: dict[str, tuple[str, ...]] = {
+    "йод": ("йод", "йодид"),
+    "ихтаммол": ("ихтиол",),
+    "ретинол": ("ретинол", "витамин а"),
+    "холекальциферол": ("холекальциферол", "витамин д"),
+    "токоферол": ("токоферол", "витамин е"),
+    "альфа-токоферола ацетат": ("токоферол", "витамин е"),
+    "повидон-йод": ("йодоповидон", "повидон"),
+}
+
+_PLACEHOLDER_INNS = {
+    "отсутствует",
+    "не присвоено",
+    "не указано",
+    " нет ",
+    "#####",
+    "препарата растительного происхождения",
+    "препарат растительного происхождения",
+    "средство растительного происхождения",
+}
+
+
+def is_placeholder_inn(value: str | None) -> bool:
+    text = clean_text(value).lower().strip(" .!?")
+    if not text:
+        return True
+    if text in _PLACEHOLDER_INNS:
+        return True
+    if text == "#####" or re.fullmatch(r"[#\-]+", text):
+        return True
+    return False
+
+
 def is_iu_word(word: str) -> bool:
     lowered = clean_text(word).lower()
     return any(lowered.startswith(prefix) for prefix in _IU_WORDS)

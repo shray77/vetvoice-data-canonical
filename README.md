@@ -69,7 +69,7 @@ vetvoice-canon report --canonical out/drugs_canonical.json --out report.md
 
 - гейты на правдоподобные диапазоны по виду животного и длительности курса;
 - enricer для `unofficial_protocols`, `side_effects` (каренции из `advanced/withdrawal_by_product.json` уже подключены);
-- улучшение поиска составов для 1373 записей с `inn_not_found` (разные написания МНН);
+- улучшение поиска составов для ~1319 записей с `inn_not_found` (в основном химические названия вместо витаминных/торговых — нужен словарь алиасов);
 - value-сравнение с реальным прогоном Flutter-тестов VetVoice;
 - экспорт human-readable отчёта по каждому препарату (`explain` уже есть).
 
