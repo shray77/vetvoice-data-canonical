@@ -5,6 +5,10 @@ from typing import Any
 
 
 DOSE_KINDS = ("mg", "mcg", "iu", "ml", "count", "fixed", "unknown")
+# On what the dose_value is expressed: per kg of body weight, per animal
+# («мл/животное», «МЕ/животное», fixed texts), per kg of FEED (ppm — volume
+# does not exist, the app shows «по инструкции»), or none (fixed/unknown).
+DOSE_BASES = ("per_kg", "per_animal", "per_feed", "none")
 CONC_KINDS = (
     "mg_per_ml",
     "mcg_per_ml",
@@ -75,6 +79,7 @@ class CanonicalDrug:
     dose_min: float | None = None
     dose_max: float | None = None
     dose_unit: str = ""
+    dose_basis: str = "per_kg"  # per_kg | per_animal | per_feed | none
     concentration_kind: str = "unknown"
     concentration_value: float | None = None
     concentration_source: str = ""  # calc | registry | none
@@ -83,6 +88,8 @@ class CanonicalDrug:
     volume_per_kg: float | None = None
     volume_10kg: float | None = None
     species_doses: list[SpeciesDose] = field(default_factory=list)
+    side_effects: list[dict[str, Any]] = field(default_factory=list)
+    unofficial_protocols: list[dict[str, Any]] = field(default_factory=list)
     withdrawal: dict[str, Any] = field(default_factory=dict)
     status: str = "unknown"  # ok | unknown | conflict
     issues: list[str] = field(default_factory=list)

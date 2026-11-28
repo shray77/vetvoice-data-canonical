@@ -6,6 +6,7 @@ import os
 import sys
 from pathlib import Path
 
+from .appsim import compare as compare_app, format_compare
 from .gates import format_issues, run_gates
 from .model import CanonicalDrug
 from .normalize import generate_document, read_canonical, write_canonical
@@ -36,6 +37,14 @@ def _build_parser() -> argparse.ArgumentParser:
     report = sub.add_parser("report", help="render a Markdown report for a canonical file")
     report.add_argument("--canonical", required=True)
     report.add_argument("--out", default=None, help="write to file instead of stdout")
+
+    diff = sub.add_parser(
+        "compare",
+        help="diff the canonical file against the app's calculation (appsim port)",
+    )
+    diff.add_argument("--calc", required=True, help="path to the app's drugs_calc.json")
+    diff.add_argument("--canonical", required=True)
+    diff.add_argument("--out", default=None, help="write the full report to a file")
 
     return parser
 
@@ -86,6 +95,22 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {args.out}")
         else:
             print(text)
+        return 0
+
+    if args.command == "compare":
+        calc_records = (
+            json.loads(Path(args.calc).read_text(encoding="utf-8")).get("drugs_calc") or []
+        )
+        canonical = read_canonical(args.canonical)
+        diff = compare_app(calc_records, canonical.get("records", []))
+        text = format_compare(diff)
+        if args.out:
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+            print(f"wrote {args.out}")
+        print(text)
+        if diff["divergent"]:
+            print("compare FAILED: the app and the canonical layer compute different numbers", file=sys.stderr)
+            return 1
         return 0
 
     return 2

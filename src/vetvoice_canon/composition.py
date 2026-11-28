@@ -5,6 +5,7 @@ import re
 from .model import ConcentrationResult
 from .units import (
     clean_text,
+    detect_concentration_basis,
     detect_concentration_unit,
     INN_ALIASES,
     is_iu_word,
@@ -21,6 +22,15 @@ _TOKEN_RE = re.compile(
 )
 
 _KIND_BY_DESIRED = {"iu": "iu_per_ml", "mg": "mg_per_ml", "mcg": "mcg_per_ml"}
+
+# Vitamin INN variants match inflected and typo'd registry forms: «витамина
+# А», «витами Д3», «витамина О3», «витамин Е» — the registry writes vitamin
+# letters, the calc database says ретинол/холекальциферол/токоферол.
+_REGEX_ALIASES: dict[str, str] = {
+    "витамин а": r"витами\w*\s+а\b",
+    "витамин д3": r"витами\w*\s+(?:д3|о3)",
+    "витамин е": r"витами\w*\s+е\b",
+}
 
 
 def _unit_kind(word: str) -> str:
@@ -84,10 +94,17 @@ def extract_only_concentration(composition: str | None, desired_kind: str) -> Co
         return ConcentrationResult(issues=("ambiguous_composition",))
 
     token = matching[0]
-    _, admin_unit = detect_concentration_unit(text[max(0, token[0] - 60) : min(len(text), token[1] + 60)])
+    window = text[max(0, token[0] - 60) : min(len(text), token[1] + 60)]
+    # Basis near the token first, then anywhere (long lists put «в 1 мл» far
+    # from the last substance).
+    admin_unit = detect_concentration_basis(window) or detect_concentration_basis(text)
+    if admin_unit is None:
+        # An amount without any «в 1 мл / в 1 г» basis is not a
+        # concentration — defaulting to per-ml would fabricate one.
+        return ConcentrationResult(issues=("no_volume_basis",))
     kind = {
         "iu": "iu_per_g" if admin_unit == "г" else "iu_per_ml",
-        "mg": "mg_per_ml",
+        "mg": "mg_per_tab" if admin_unit == "шт" else "mg_per_ml",
         "mcg": "mcg_per_ml",
         "count": "mg_per_tab",
     }.get(token[3], "unknown")
@@ -120,7 +137,14 @@ def extract_concentration(
     variants = _inn_variants(inn or "")
     positions: list[tuple[int, int]] = []
     for variant in variants:
-        for match in re.finditer(re.escape(variant), lower):
+        # Vitamin aliases match inflected registry forms by pattern; every
+        # other variant is matched literally.
+        pattern = _REGEX_ALIASES.get(variant)
+        if pattern is not None:
+            for match in re.finditer(pattern, lower):
+                positions.append((match.start(), match.end()))
+            continue
+        for match in re.finditer(r"(?<![а-яёa-z])" + re.escape(variant), lower):
             positions.append((match.start(), match.end()))
     if not positions:
         # Russian compositions inflect the INN: «клавулановую» for
@@ -194,12 +218,21 @@ def extract_concentration(
     clause_start = max(0, token[0] - 60)
     clause_end = min(len(text), token[1] + 60)
     clause = text[clause_start:clause_end]
-    _, admin_unit = detect_concentration_unit(clause)
+    # Basis near the token first, then anywhere in the composition (long
+    # lists: «В 1 мл в качестве действующих веществ содержит: …» puts the
+    # basis far from the last substance).
+    admin_unit = detect_concentration_basis(clause) or detect_concentration_basis(text)
+    if admin_unit is None:
+        # A registry amount without a «в 1 мл / в 1 г / в таблетке» basis is
+        # not a concentration (spot-on collars: «имидаклоприд - 94,60 мг»;
+        # premixes: «ДВ — колистина сульфат 6 000 000 МЕ»). Refuse instead
+        # of defaulting to per-ml.
+        return ConcentrationResult(issues=("no_volume_basis",))
     # The kind is defined by the token we actually selected, not by other
     # numbers elsewhere in the clause.
     kind = {
         "iu": "iu_per_g" if admin_unit == "г" else "iu_per_ml",
-        "mg": "mg_per_ml",
+        "mg": "mg_per_tab" if admin_unit == "шт" else "mg_per_ml",
         "mcg": "mcg_per_ml",
         "count": "mg_per_tab",
     }.get(token[3], "unknown")

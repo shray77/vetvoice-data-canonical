@@ -1,10 +1,28 @@
 from vetvoice_canon.units import (
     clean_text,
+    detect_concentration_basis,
     detect_concentration_unit,
+    detect_dose_basis,
     detect_dose_kind,
     parse_loose_number,
     species_keys,
 )
+
+
+def test_dose_basis_detection():
+    assert detect_dose_basis("мг/кг") == "per_kg"
+    assert detect_dose_basis("МЕ/животное") == "per_animal"
+    assert detect_dose_basis("мл/голову") == "per_animal"
+    assert detect_dose_basis("мг/кг корма") == "per_feed"
+
+
+def test_concentration_basis_requires_explicit_marker():
+    assert detect_concentration_basis("100 мг/мл") == "мл"
+    assert detect_concentration_basis("в 1 г содержится 5000 МЕ") == "г"
+    assert detect_concentration_basis("мг в таблетке") == "шт"
+    # Базиса нет: количество «на ошейник» / «на премикс» — не концентрация
+    assert detect_concentration_basis("имидаклоприд - 94,60 мг") is None
+    assert detect_concentration_basis("ДВ - колистина сульфат 6 000 000 МЕ") is None
 
 
 def test_nbsp_and_thousand_separators():

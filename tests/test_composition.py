@@ -2,28 +2,35 @@ from vetvoice_canon.composition import extract_concentration
 
 
 def test_own_iu_compound_beats_foreign_mg():
-    result = extract_concentration("ретинол 30000 ME, токоферол 20 мг", "ретинол", "iu")
+    result = extract_concentration(
+        "В 1 мл: ретинол 30000 ME, токоферол 20 мг", "ретинол", "iu"
+    )
     assert result.value == 30_000
     assert result.kind == "iu_per_ml"
     assert not result.issues
 
 
 def test_own_substance_after_comma_wins():
-    result = extract_concentration("ретинол 30000 ME, токоферол 20 мг", "токоферол", "mg")
+    result = extract_concentration(
+        "В 1 мл: ретинол 30000 ME, токоферол 20 мг", "токоферол", "mg"
+    )
     assert result.value == 20
     assert result.kind == "mg_per_ml"
 
 
 def test_foreign_iu_marker_fails_closed():
-    text = "колистина сульфат — 200000 ME и спектиномицин — 50 мг"
+    text = "В 1 мл: колистина сульфат — 200000 ME и спектиномицин — 50 мг"
     result = extract_concentration(text, "спектиномицин", "iu")
     assert result.value is None
     assert "foreign_substance_near_inn" in result.issues
 
 
 def test_nbsp_thousands_from_real_registry_record():
-    result = extract_concentration("колистина сульфат – 1\u00a0200 000 МЕ", "колистин", "iu")
+    result = extract_concentration(
+        "В 1 г: колистина сульфат – 1\u00a0200 000 МЕ", "колистин", "iu"
+    )
     assert result.value == 1_200_000
+    assert result.kind == "iu_per_g"
 
 
 def test_enumeration_dose_uses_attached_number():
@@ -60,7 +67,7 @@ def test_placeholder_inn_is_not_reported_as_missing_substance():
 
 def test_inflected_inn_form_is_matched():
     result = extract_concentration(
-        "амоксициллин (200 мг), клавулановую кислоту (50 мг), преднизолон 10 мг",
+        "В 1 мл: амоксициллин (200 мг), клавулановую кислоту (50 мг), преднизолон 10 мг",
         "клавулановая кислота",
         "mg",
     )

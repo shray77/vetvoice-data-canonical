@@ -14,6 +14,7 @@ def render_report(document: dict[str, Any]) -> str:
     by_status = Counter(drug.status for drug in records)
     by_dose = Counter(drug.dose_kind for drug in records)
     by_conc = Counter(drug.concentration_kind for drug in records)
+    by_basis = Counter(drug.dose_basis for drug in records)
     by_issue = Counter(issue.code for issue in issues)
 
     lines = [
@@ -30,6 +31,13 @@ def render_report(document: dict[str, Any]) -> str:
         "",
         *[f"- {name}: {count}" for name, count in by_dose.most_common()],
         "",
+        "## Dose basis",
+        "",
+        *[
+            f"- {name}: {count}"
+            for name, count in sorted(by_basis.items(), key=lambda kv: -kv[1])
+        ],
+        "",
         "## Concentration kinds",
         "",
         *[f"- {name}: {count}" for name, count in by_conc.most_common()],
@@ -38,6 +46,12 @@ def render_report(document: dict[str, Any]) -> str:
         "",
         f"- records with species doses: {sum(1 for d in records if d.species_doses)}",
         f"- species dose rows total: {sum(len(d.species_doses) for d in records)}",
+        "",
+        "## Enrichment",
+        "",
+        f"- records with side effects: {sum(1 for d in records if d.side_effects)}",
+        f"- records with unofficial protocols: {sum(1 for d in records if d.unofficial_protocols)}",
+        f"- records with withdrawal data: {sum(1 for d in records if d.withdrawal)}",
         "",
         "## Gate issues",
         "",

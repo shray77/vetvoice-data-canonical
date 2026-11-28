@@ -30,3 +30,7 @@ jobs:
           python -m vetvoice_canon.cli normalize --source-dir tests/fixtures/sources --out-dir /tmp/canon-dirty
           python -m vetvoice_canon.cli validate --canonical /tmp/canon-dirty/drugs_canonical.json > /tmp/canon-dirty/report.txt || true
           grep -q 'iu_unit_with_mg_value' /tmp/canon-dirty/report.txt
+      - name: App-parity comparison on fixtures (appsim port)
+        run: |
+          python -m vetvoice_canon.cli compare --calc tests/fixtures/sources/drugs_calc.json --canonical /tmp/canon-dirty/drugs_canonical.json
+          python -m vetvoice_canon.cli compare --calc tests/fixtures/clean/drugs_calc.json --canonical /tmp/canon/drugs_canonical.json

@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "name": "Unofficial Veterinary Treatment Protocols",
+    "description": "Неофициальные протоколы лечения и дозировки. Не является официальной инструкцией."
+  },
+  "records": [
+    {
+      "drug_name_inn": "амоксициллин",
+      "trade_names": ["Амоксициллин 10%"],
+      "description": "Инфекции кожи и мягких тканей: 10 мг/кг 1 раз/сут 5-7 дней.",
+      "animal_dosages": []
+    }
+  ]
+}

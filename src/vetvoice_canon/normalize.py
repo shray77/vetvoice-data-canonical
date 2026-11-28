@@ -12,6 +12,7 @@ from .model import CanonicalDrug, SpeciesDose
 from .units import (
     clean_text,
     detect_concentration_unit,
+    detect_dose_basis,
     detect_dose_kind,
     is_placeholder_inn,
     parse_loose_number,
@@ -25,6 +26,8 @@ SOURCE_FILES = {
 }
 OPTIONAL_SOURCE_FILES = {
     "withdrawal": "advanced/withdrawal_by_product.json",
+    "side_effects": "advanced/side_effects.json",
+    "protocols": "unofficial_protocols.json",
 }
 SCHEMA_VERSION = 1
 
@@ -73,10 +76,17 @@ def _as_number(value: Any) -> float | None:
     return None
 
 
-def _dose_from_mapping(data: dict[str, Any], prefix: str) -> tuple[str, float | None, float | None, float | None, str]:
+def _dose_from_mapping(
+    data: dict[str, Any], prefix: str, use_range: bool = True
+) -> tuple[str, float | None, float | None, float | None, str]:
     unit = str(data.get(f"{prefix}_unit") or "")
     notes = " ".join(str(data.get(k) or "") for k in ("notes", "method", "dose_note"))
-    kind = detect_dose_kind(unit, notes)
+    # The typed unit field decides the kind; notes only rescue an empty one
+    # (Гельминтал С: unit «мл/кг» lost to a note mentioning «мг/кг» — the
+    # app dispatches on the unit alone, and so does the canonical layer).
+    kind = detect_dose_kind(unit)
+    if kind == "unknown":
+        kind = detect_dose_kind(notes)
     value = _as_number(data.get(f"{prefix}_per_kg"))
     low = _as_number(data.get(f"{prefix}_min"))
     high = _as_number(data.get(f"{prefix}_max"))
@@ -84,7 +94,9 @@ def _dose_from_mapping(data: dict[str, Any], prefix: str) -> tuple[str, float | 
     value = value if value and value > 0 else None
     low = low if low and low > 0 else None
     high = high if high and high > 0 else None
-    if value is None and low is not None and high is not None:
+    # Range midpoint only for species rows — the app never uses the top-level
+    # range as a dose (calculateDose keeps actualDosePerKg = dosePerKg).
+    if use_range and value is None and low is not None and high is not None:
         value = (low + high) / 2
     return kind, value, low, high, unit
 
@@ -122,18 +134,43 @@ def _iter_dosage_entries(node: Any) -> Iterable[tuple[str, str, dict[str, Any]]]
                 yield str(inn), str(species), mapping
 
 
-def _index_registry(registry: dict[str, Any]) -> dict[str, str]:
-    index: dict[str, str] = {}
+def _norm_product_name(name: str) -> str:
+    """Trade name normalized for exact joins: lowercase, ®/™ and punctuation out."""
+    lowered = clean_text(name).lower().replace("®", "").replace("™", "")
+    return re.sub(r"[^\w\s]+", " ", lowered).strip()
+
+
+def _index_registry(
+    registry: dict[str, Any],
+) -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
+    """INN -> (composition, registry_inn) plus a trade-name index.
+
+    The INN index keeps the matched entry's own INN so the join can verify
+    it resolved to the same product family, not a product sharing one token.
+    """
+    index: dict[str, tuple[str, str]] = {}
+    names: dict[str, str] = {}
     for drug in registry.get("drugs", []):
         inn = clean_text(drug.get("inn"))
         composition = clean_text(drug.get("composition"))
-        if not inn or not composition:
+        if not composition:
             continue
-        index[inn.lower()] = composition
-        first = re.split(r"[,\s]+", inn.lower())[0]
-        if len(first) >= 4:
-            index.setdefault(first, composition)
-    return index
+        if inn:
+            index[inn.lower()] = (composition, inn)
+            first = re.split(r"[,\s]+", inn.lower())[0]
+            if len(first) >= 4:
+                index.setdefault(first, (composition, inn))
+        trade = clean_text(drug.get("trade_name"))
+        if trade:
+            names.setdefault(_norm_product_name(trade), composition)
+    return index, names
+
+
+def _same_substance_set(calc_inn: str, registry_inn: str) -> bool:
+    """Same substance combination up to inflection (7-char token prefixes)."""
+    first = {t[:7] for t in _tokens(calc_inn)}
+    second = {t[:7] for t in _tokens(registry_inn)}
+    return bool(first) and bool(second) and first == second
 
 
 def _index_dosage(dosage: Any) -> dict[str, dict[str, dict[str, Any]]]:
@@ -185,11 +222,29 @@ def match_index(index: dict[str, Any], name: str) -> Any:
     return index[key] if key is not None else None
 
 
-def _registry_composition(index: dict[str, str], inn: str) -> tuple[str, str]:
+def _registry_composition(
+    index: dict[str, tuple[str, str]],
+    name_index: dict[str, str],
+    inn: str,
+    product_name: str,
+) -> tuple[str, str]:
+    """Same product first (trade name), then an equal-substance-set INN join.
+
+    A single shared token is NOT enough: Триспазвит («ретинол, кальциферол,
+    токоферол») used to inherit Тривит's («ретинол, колекальциферол,
+    альфа-токоферол») composition through «ретинол» and mine a foreign
+    concentration. Only exact names or matching substance sets pass.
+    """
+    name_key = _norm_product_name(product_name)
+    if name_key and name_key in name_index:
+        return name_index[name_key], inn
     key = match_key(index, inn)
     if key is None:
         return "", inn
-    return index[key], key
+    composition, registry_inn = index[key]
+    if not _same_substance_set(inn, registry_inn):
+        return "", registry_inn
+    return composition, registry_inn
 
 
 def _index_withdrawal(withdrawal: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
@@ -206,6 +261,64 @@ def _index_withdrawal(withdrawal: dict[str, Any] | None) -> dict[str, dict[str, 
         for token in _tokens(inn):
             index.setdefault(token, index[normalized])
     return index
+
+
+def _index_side_effects(db: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """Substance name -> side-effects entry (advanced/side_effects.json)."""
+    index: dict[str, dict[str, Any]] = {}
+    for entry in (db or {}).get("drugs", []):
+        substance = clean_text(entry.get("drug")).lower()
+        if substance:
+            index.setdefault(substance, entry)
+    return index
+
+
+def _side_effects_for(
+    inn: str, index: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Substance-level side effects for a whole-INN or single INN token."""
+    matched: list[dict[str, Any]] = []
+    lowered = clean_text(inn).lower()
+    for key in sorted(index):
+        if key == lowered or key in _tokens(inn):
+            effects = index[key].get("side_effects") or []
+            matched.extend(effects[:6])
+    return matched
+
+
+def _index_protocols(db: dict[str, Any] | None) -> dict[str, list[dict[str, Any]]]:
+    """unofficial_protocols.json: INN tokens, whole names and trade names."""
+    index: dict[str, list[dict[str, Any]]] = {}
+    for record in (db or {}).get("records", []):
+        inn_key = clean_text(record.get("drug_name_inn")).lower()
+        if not inn_key:
+            continue
+        index.setdefault(inn_key, []).append(record)
+        for token in sorted(_tokens(inn_key)):
+            index.setdefault(token, []).append(record)
+        for trade in record.get("trade_names") or []:
+            trade_key = clean_text(str(trade)).lower()
+            if trade_key:
+                index.setdefault(trade_key, []).append(record)
+    return index
+
+
+def _protocols_for(
+    inn: str, name: str, index: dict[str, list[dict[str, Any]]]
+) -> list[dict[str, Any]]:
+    matched: dict[int, dict[str, Any]] = {}
+    keys = [clean_text(inn).lower(), _norm_product_name(name)]
+    keys.extend(sorted(_tokens(inn)))
+    for key in keys:
+        for record in index.get(key, []):
+            matched[id(record)] = record
+    return [
+        {
+            "name": clean_text(record.get("drug_name_inn")),
+            "description": clean_text(record.get("description"))[:300],
+        }
+        for record in list(matched.values())[:3]
+    ]
 
 
 def _dose_from_dosage_mapping(data: dict[str, Any]) -> tuple[str, float | None]:
@@ -279,8 +392,18 @@ def _resolve_concentration(
     if value and value > 0:
         kind, admin = detect_concentration_unit(unit)
         lowered = clean_text(unit).lower()
-        if kind in ("unknown", "iu_per_ml", "iu_per_g") and re.search(r"\bме\b|\biu\b|\bed\b", lowered):
-            # mg-valued field under an IU label: this is the B-4 poisoning case.
+        if kind in ("unknown", "iu_per_ml", "iu_per_g") and re.search(
+            r"\bме\b|\bme\b|\biu\b|\bед\b|\bed\b", lowered
+        ):
+            if dose_kind == "iu":
+                # Both sides are in IU units: the app's B-4 transfer is
+                # legitimate here (Оридэрмил: 10 МЕ/кг ÷ 10 МЕ/мл). Plausibility
+                # gates still catch a wrong number (Интроцил: 50 000 МЕ/кг ÷
+                # «50» → 10 000 мл → implausible_volume conflict).
+                return value, "iu_per_ml", "calc", "мл", ["b4_unit_transfer"], conc_text
+            # mg-valued field under an IU label with an mg dose: the B-4
+            # poisoning case — the app shows «по инструкции», the canonical
+            # layer marks the conflict explicitly.
             return value, "conflict", "calc", admin, ["concentration_unit_iu_but_kind_mg"], conc_text
         if kind == "unknown":
             kind = "mg_per_ml"
@@ -299,13 +422,37 @@ def _resolve_concentration(
     return None, "unknown", "none", "мл", issues, conc_text
 
 
-def _compute_volume(dose_kind: str, dose_value: float | None, conc_kind: str, conc_value: float | None) -> tuple[float | None, str]:
-    if dose_value is None or conc_value is None or conc_value <= 0:
+def _compute_volume(
+    dose_kind: str,
+    dose_value: float | None,
+    dose_basis: str,
+    conc_kind: str,
+    conc_value: float | None,
+) -> tuple[float | None, str]:
+    """Per-kg volume from the dose and the concentration.
+
+    Mirrors CalcDrug.calculateDose dispatch: feed doses have no volume at
+    all, per-animal doses never scale with weight, мл/кг doses ARE the
+    volume, and a мкг/кг dose divides by a мг/мл concentration after /1000
+    (Регостенол: 0.96 мкг/кг ÷ 0.25 мг/мл — without the branch the app gave
+    «1920 мл» instead of 1.92 мл).
+    """
+    if dose_value is None:
+        return None, "мл"
+    if dose_basis == "per_feed":
+        return None, "мл"
+    if dose_basis == "per_animal":
+        return None, "мл"
+    if dose_kind == "ml":
+        return dose_value, "мл"
+    if conc_value is None or conc_value <= 0:
         return None, "мл"
     if dose_kind == "mg" and conc_kind == "mg_per_ml":
         return dose_value / conc_value, "мл"
     if dose_kind == "mcg" and conc_kind == "mcg_per_ml":
         return dose_value / conc_value, "мл"
+    if dose_kind == "mcg" and conc_kind == "mg_per_ml":
+        return dose_value / 1000 / conc_value, "мл"
     if dose_kind == "iu" and conc_kind == "iu_per_ml":
         return dose_value / conc_value, "мл"
     if dose_kind == "iu" and conc_kind == "iu_per_g":
@@ -315,16 +462,26 @@ def _compute_volume(dose_kind: str, dose_value: float | None, conc_kind: str, co
 
 def _canonical_from_calc(
     calc: dict[str, Any],
-    registry_index: dict[str, str],
+    registry_index: dict[str, tuple[str, str]],
+    registry_names: dict[str, str],
     dosage_index: dict[str, dict[str, dict[str, Any]]],
     withdrawal_index: dict[str, dict[str, Any]],
+    side_effects_index: dict[str, dict[str, Any]],
+    protocols_index: dict[str, list[dict[str, Any]]],
 ) -> CanonicalDrug:
     name = str(calc.get("name") or "")
     inn = clean_text(calc.get("inn"))
 
-    kind, value, low, high, unit = _dose_from_mapping(calc, "dose")
+    kind, value, low, high, unit = _dose_from_mapping(calc, "dose", use_range=False)
     issues: list[str] = []
     species_list = [str(s) for s in calc.get("animals") or []]
+    # Feed doses («мг/кг корма», ppm) have no volume: the app shows «по
+    # инструкции», the canonical layer refuses to compute one too.
+    dose_basis = detect_dose_basis(unit)
+    if kind == "fixed":
+        dose_basis = "per_animal"
+    if dose_basis == "per_feed":
+        issues.append("feed_basis_dose")
 
     # Species-level doses from the curated dosage database. The skeleton's
     # walker yielded «dosages» (the JSON key) as the INN for every entry, so
@@ -377,7 +534,7 @@ def _canonical_from_calc(
     # Top level stays conservative: a per-animal own dose is never
     # reinterpreted per kg, and a species disagreement never collapses
     # into one number.
-    per_animal_own = "животное" in clean_text(unit).lower()
+    per_animal_own = dose_basis == "per_animal"
     if note_marked:
         issues.append("dose_unit_from_notes")
     if not per_animal_own:
@@ -416,7 +573,7 @@ def _canonical_from_calc(
     # report with blind inn_not_found noise (1281 fixed-dose + 35
     # placeholder records out of the skeleton's 1330).
     if kind in ("mg", "mcg", "iu", "ml") and not is_placeholder_inn(inn):
-        composition, registry_inn = _registry_composition(registry_index, inn)
+        composition, registry_inn = _registry_composition(registry_index, registry_names, inn, name)
     else:
         composition, registry_inn = "", inn
         if is_placeholder_inn(inn):
@@ -431,7 +588,10 @@ def _canonical_from_calc(
         withdrawal = match_index(withdrawal_index, name)
     withdrawal_data = dict(withdrawal) if isinstance(withdrawal, dict) else {}
 
-    volume, volume_unit = _compute_volume(kind, value, conc_kind, conc_value)
+    side_effects = _side_effects_for(inn, side_effects_index)
+    protocols = _protocols_for(inn, name, protocols_index)
+
+    volume, volume_unit = _compute_volume(kind, value, dose_basis, conc_kind, conc_value)
     volume_10kg = volume * 10 if volume is not None else None
 
     if "concentration_unit_iu_but_kind_mg" in issues:
@@ -461,6 +621,7 @@ def _canonical_from_calc(
         dose_min=low,
         dose_max=high,
         dose_unit=unit,
+        dose_basis=dose_basis,
         concentration_kind=conc_kind,
         concentration_value=conc_value,
         concentration_source=conc_source,
@@ -469,6 +630,8 @@ def _canonical_from_calc(
         volume_per_kg=volume,
         volume_10kg=volume_10kg,
         species_doses=species_doses,
+        side_effects=side_effects,
+        unofficial_protocols=protocols,
         withdrawal=withdrawal_data,
         status=status,
         issues=issues,
@@ -477,15 +640,27 @@ def _canonical_from_calc(
 
 def normalize_all(sources: dict[str, Any], limit: int | None = None) -> list[CanonicalDrug]:
     calc_records = sources["calc"].get("drugs_calc") or []
-    registry_index = _index_registry(sources["registry"])
+    registry_index, registry_names = _index_registry(sources["registry"])
     dosage_index = _index_dosage(sources["dosage"])
     withdrawal_index = _index_withdrawal(sources.get("withdrawal"))
+    side_effects_index = _index_side_effects(sources.get("side_effects"))
+    protocols_index = _index_protocols(sources.get("protocols"))
 
     result: list[CanonicalDrug] = []
     for calc in calc_records:
         if limit is not None and len(result) >= limit:
             break
-        result.append(_canonical_from_calc(calc, registry_index, dosage_index, withdrawal_index))
+        result.append(
+            _canonical_from_calc(
+                calc,
+                registry_index,
+                registry_names,
+                dosage_index,
+                withdrawal_index,
+                side_effects_index,
+                protocols_index,
+            )
+        )
     return result
 
 

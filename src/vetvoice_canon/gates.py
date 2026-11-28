@@ -56,7 +56,14 @@ def run_gates(records: Iterable[CanonicalDrug]) -> list[Issue]:
                     )
                 )
 
-        if drug.dose_kind == "mg" and drug.dose_value is not None and drug.dose_value > MAX_MG_PER_KG:
+        # Feed doses (ppm) legitimately run into hundreds of mg per kg of
+        # feed — the plausibility ceiling only guards body-weight doses.
+        if (
+            drug.dose_kind == "mg"
+            and drug.dose_basis != "per_feed"
+            and drug.dose_value is not None
+            and drug.dose_value > MAX_MG_PER_KG
+        ):
             issues.append(
                 Issue(
                     "WARN",
@@ -64,6 +71,38 @@ def run_gates(records: Iterable[CanonicalDrug]) -> list[Issue]:
                     drug.id,
                     f"{drug.dose_value:g} mg/kg exceeds {MAX_MG_PER_KG:g} — "
                     "check the unit (IU mislabeled as mg?)",
+                )
+            )
+
+        if "feed_basis_dose" in raw:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "feed_basis_dose",
+                    drug.id,
+                    "dose is per kg of feed (ppm): the app must show «по инструкции»",
+                )
+            )
+
+        if "no_volume_basis" in raw:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "concentration_without_basis",
+                    drug.id,
+                    "registry composition states amounts without a «в 1 мл / в 1 г» "
+                    "basis — not usable as a concentration",
+                )
+            )
+
+        if "b4_unit_transfer" in raw:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "b4_unit_transfer",
+                    drug.id,
+                    "concentration value was transferred to МЕ by its unit label — "
+                    "encode concentration_me explicitly in the source",
                 )
             )
 

@@ -1,0 +1,18 @@
+both computed, divergent: 0
+app computed, canonical unknown: 0
+canonical computed, app unknown: 15
+  canon-only #43 Полимиксин 6 млн. МЕ и 12 млн. МЕ: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #52 Гидрокол: 0.125 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #88 Магколистин®-Форте: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #294 Коли-фуд: 0.185185 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #314 Гепарин натрия-ЭНДОФАРМ: 0.0002 (app: no_concentration_or_dose; canon source: calc)
+  canon-only #586 Магколистин®: 0.25 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #773 НЕОКОЛ ВС: 0.416667 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #820 Интестил: 0.208333 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #836 ВЕТКОЛ ВС 6 и ВЕТКОЛ ВС 12: 0.0833333 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #1144 Колимиксол® 6 млн МЕ и 12 млн МЕ: 0.0833333 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #1147 Колистин 12 млн АВЗ: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #1335 Колибак® 6 и Колибак® 12: 0.0416667 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #1443 Интекол: 0.25 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #1803 Колифур: 0.416667 (app: me_dose_without_me_conc; canon source: registry)
+  canon-only #2023 Гидроколингор: 0.0025 (app: me_dose_without_me_conc; canon source: registry)

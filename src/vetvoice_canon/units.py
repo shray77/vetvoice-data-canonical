@@ -106,6 +106,47 @@ def detect_concentration_unit(text: str | None) -> tuple[str, str]:
     return "unknown", "мл"
 
 
+def detect_dose_basis(unit: str | None) -> str:
+    """per_kg | per_animal | per_feed from the typed dose unit field.
+
+    Mirrors the app dispatch: «мг/кг корма» (ppm) has no volume at all,
+    «…/животное» doses are not multiplied by weight.
+    """
+    lowered = clean_text(unit).lower()
+    if "корма" in lowered:
+        return "per_feed"
+    if "животное" in lowered or "голову" in lowered or "особь" in lowered:
+        return "per_animal"
+    return "per_kg"
+
+
+_BASIS_PATTERNS: tuple[tuple[str, str], ...] = (
+    (r"\bме\s*/\s*г\b|\biu\s*/\s*g\b|\bед\s*/\s*г\b|\bв\s+1\s+г\b|\bна\s+1\s+г\b|/\s*г\b", "г"),
+    (
+        r"\b(?:мг|мкг|ме|me|iu|ед)\s*/\s*(?:мл|ml|см3|см³)\b"
+        r"|\bв\s+1\s+(?:мл|см3|см³)\b|\bна\s+1\s+(?:мл|см3|см³)\b"
+        r"|/\s*(?:мл|см3|см³)\b",
+        "мл",
+    ),
+    (r"/\s*(?:таб|шт)\b|\bв\s+(?:таблетке|капсуле)\b", "шт"),
+)
+
+
+def detect_concentration_basis(text: str | None) -> str | None:
+    """Explicit volume/mass basis only; ``None`` when the text has none.
+
+    A registry composition like «имидаклоприд - 94,60 мг» (a spot-on collar)
+    or «ДВ — колистина сульфат 6 000 000 МЕ» (a premix) states amounts
+    without any «в 1 мл / в 1 г» basis. Defaulting such numbers to mg/ml
+    fabricates a concentration — refuse instead (fail closed).
+    """
+    normalized = clean_text(text).lower()
+    for pattern, basis in _BASIS_PATTERNS:
+        if re.search(pattern, normalized, flags=re.I):
+            return basis
+    return None
+
+
 INN_ALIASES: dict[str, tuple[str, ...]] = {
     "йод": ("йод", "йодид"),
     "ихтаммол": ("ихтиол",),
