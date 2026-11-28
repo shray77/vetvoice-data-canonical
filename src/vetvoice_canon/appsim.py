@@ -64,7 +64,11 @@ def app_calc(record: dict[str, Any], weight: float = 10.0) -> tuple[str, float |
     if eff_unit.strip().lower() == "fixed":
         # У fixed-записей встречается остаточный dose_per_kg — он не доза.
         return "unknown", None, "fixed_unit"
-    if "МЕ" in unit_upper:
+    # Task 264, ревью п.8: Dart после VV-068 использует единый предикат
+    # unitDeclaresMe (ме/me/iu/ед в любом регистре) — порт обязан
+    # распознавать тот же набор, иначе латинские ME/ЕД-юниты разойдутся
+    # между приложением и каноном.
+    if _unit_declares_me(eff_unit):
         me_dose = dose or ((dmin + dmax) / 2 if dmin > 0 and dmax > 0 else 0.0)
         if me_dose <= 0:
             return "unknown", None, "me_dose_missing"
