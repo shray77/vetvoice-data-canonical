@@ -75,6 +75,18 @@
       "concentration_me": 0
     },
     {
+      "id": 777,
+      "name": "Препарат с неопознанным МНН",
+      "inn": "неизвестное вещество",
+      "form": "раствор",
+      "animals": ["Собаки"],
+      "dose_unit": "мг/кг",
+      "dose_per_kg": 5,
+      "concentration": 0,
+      "concentration_unit": "",
+      "concentration_me": 0
+    },
+    {
       "id": 999960,
       "name": "Строковая концентрация",
       "inn": "тест",

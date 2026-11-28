@@ -21,7 +21,7 @@ def test_dirty_fixture_is_normalized_deterministically():
     first = _document(DIRTY)
     second = _document(DIRTY)
     assert dumps_canonical(first) == dumps_canonical(second)
-    assert len(first["records"]) == 7
+    assert len(first["records"]) == 8
     assert first["source_sha256"]["drugs_calc.json"]
 
 
@@ -83,6 +83,13 @@ def test_combined_inn_matches_registry_by_token_overlap():
     assert record["concentration_source"] == "registry"
 
 
+def test_single_concentration_fallback_is_used_for_unknown_inn():
+    document = _document(DIRTY)
+    record = _by_id(document, 777)
+    assert record["concentration_value"] == 100
+    assert record["concentration_source"] == "registry-single"
+
+
 def test_withdrawal_is_enriched_from_advanced_asset():
     document = _document(DIRTY)
     record = _by_id(document, 43)
@@ -97,4 +104,5 @@ def test_report_command_outputs_summary(tmp_path, capsys):
     text = capsys.readouterr().out
     assert "VetVoice canonical data report" in text
     assert "Conflict records" in text
+    assert "Unresolved INNs" in text
     assert "- #768" in text

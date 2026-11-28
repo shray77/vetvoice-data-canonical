@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-from .composition import extract_concentration
+from .composition import extract_concentration, extract_only_concentration
 from .model import CanonicalDrug, SpeciesDose
 from .units import clean_text, detect_concentration_unit, detect_dose_kind, parse_loose_number
 
@@ -221,6 +221,10 @@ def _resolve_concentration(
 
     if registry_composition:
         extracted = _extract_for_any_inn(registry_composition, inn, dose_kind)
+        if extracted.value is None:
+            fallback = extract_only_concentration(registry_composition, dose_kind)
+            if fallback.value is not None and fallback.value > 0:
+                return fallback.value, fallback.kind, "registry-single", fallback.admin_unit, issues, conc_text
         issues.extend(extracted.issues)
         if extracted.value is not None and extracted.value > 0:
             return extracted.value, extracted.kind, "registry", extracted.admin_unit, issues, conc_text

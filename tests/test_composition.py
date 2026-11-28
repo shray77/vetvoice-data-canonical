@@ -36,6 +36,22 @@ def test_inn_alias_maps_retinol_to_vitamin_a():
     assert result.value == 30_000
 
 
+def test_single_concentration_fallback_for_unknown_inn():
+    from vetvoice_canon.composition import extract_only_concentration
+
+    result = extract_only_concentration("амоксициллин 100 мг/мл", "mg")
+    assert result.value == 100
+    assert result.kind == "mg_per_ml"
+
+
+def test_fallback_fails_closed_when_several_numbers_compete():
+    from vetvoice_canon.composition import extract_only_concentration
+
+    result = extract_only_concentration("актив 100 мг/мл, вспомогательное 20 мг/мл", "mg")
+    assert result.value is None
+    assert "ambiguous_composition" in result.issues
+
+
 def test_placeholder_inn_is_not_reported_as_missing_substance():
     result = extract_concentration("АСД фракция 3 содержит 1,2% кислот", "отсутствует", "mg")
     assert result.value is None

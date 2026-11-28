@@ -52,6 +52,50 @@ def _inn_variants(inn: str) -> list[str]:
     return variants
 
 
+def extract_only_concentration(composition: str | None, desired_kind: str) -> ConcentrationResult:
+    """Enrich from a composition with exactly one usable concentration token.
+
+    Used when the INN cannot be located in the text at all (vaccines, premixes,
+    trade-name-only entries). If several numbers compete, fail closed.
+    """
+    text = clean_text(composition)
+    if not text:
+        return ConcentrationResult(issues=("no_composition",))
+
+    lower = text.lower()
+    tokens: list[tuple[int, int, float, str, str]] = []
+    for match in _TOKEN_RE.finditer(lower):
+        raw = match.group("num")
+        value = parse_loose_number(raw)
+        if value is None:
+            value = last_number_in_token(raw)
+        if value is None or value <= 0:
+            continue
+        tokens.append((match.start(), match.end(), value, _unit_kind(match.group("unit")), match.group("unit")))
+
+    if not tokens:
+        return ConcentrationResult(issues=("no_number_near_inn",))
+
+    matching = [token for token in tokens if token[3] == desired_kind]
+    if len(matching) != 1 or len({token[3] for token in tokens}) > 1:
+        return ConcentrationResult(issues=("ambiguous_composition",))
+
+    token = matching[0]
+    _, admin_unit = detect_concentration_unit(text[max(0, token[0] - 60) : min(len(text), token[1] + 60)])
+    kind = {
+        "iu": "iu_per_g" if admin_unit == "г" else "iu_per_ml",
+        "mg": "mg_per_ml",
+        "mcg": "mcg_per_ml",
+        "count": "mg_per_tab",
+    }.get(token[3], "unknown")
+    return ConcentrationResult(
+        value=token[2],
+        kind=kind,
+        admin_unit=admin_unit,
+        evidence=f"single {token[4]} token, no INN match",
+    )
+
+
 def extract_concentration(
     composition: str | None,
     inn: str | None,

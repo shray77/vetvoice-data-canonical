@@ -41,9 +41,23 @@ def render_report(document: dict[str, Any]) -> str:
         "",
         *[f"- `{code}`: {count}" for code, count in by_issue.most_common()],
         "",
-        "## Conflict records",
+        "## Unresolved INNs",
         "",
     ]
+
+    unresolved = [drug for drug in records if "inn_not_found" in drug.issues]
+    unresolved_counts = Counter(drug.inn for drug in unresolved)
+    if unresolved_counts:
+        for inn, count in unresolved_counts.most_common(10):
+            lines.append(f"- `{inn}`: {count}")
+        first_examples = unresolved[:5]
+        lines.append("")
+        lines.append("Examples:")
+        lines.extend(f"- #{drug.id} {drug.name} — `{drug.inn}`" for drug in first_examples)
+    else:
+        lines.append("- none")
+
+    lines.extend(["", "## Conflict records", ""])
 
     conflicts = [drug for drug in records if drug.status == "conflict"]
     if conflicts:
