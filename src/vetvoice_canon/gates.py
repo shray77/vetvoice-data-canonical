@@ -7,6 +7,9 @@ from .model import CanonicalDrug, Issue
 # Sanity ceiling for a 10 kg animal. Real injectable volumes are far below it.
 MAX_ML_PER_10KG = 1000.0
 MIN_ML_PER_10KG = 0.0001
+# Almost no veterinary drug exceeds 100 mg/kg; higher values are usually an
+# IU/mg mislabel (колистин «50000 мг/кг» is really МЕ/кг).
+MAX_MG_PER_KG = 100.0
 
 
 def run_gates(records: Iterable[CanonicalDrug]) -> list[Issue]:
@@ -52,6 +55,27 @@ def run_gates(records: Iterable[CanonicalDrug]) -> list[Issue]:
                         f"computed {volume:g} {drug.admin_unit} for 10 kg — check dose/concentration units",
                     )
                 )
+
+        if drug.dose_kind == "mg" and drug.dose_value is not None and drug.dose_value > MAX_MG_PER_KG:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "implausible_dose",
+                    drug.id,
+                    f"{drug.dose_value:g} mg/kg exceeds {MAX_MG_PER_KG:g} — "
+                    "check the unit (IU mislabeled as mg?)",
+                )
+            )
+
+        if "dose_conflicts_across_species" in raw:
+            issues.append(
+                Issue(
+                    "WARN",
+                    "dose_conflicts_across_species",
+                    drug.id,
+                    "IU dose differs across species; only species_doses carry values",
+                )
+            )
 
         if "dose_unit_from_notes" in raw:
             issues.append(

@@ -110,11 +110,63 @@ INN_ALIASES: dict[str, tuple[str, ...]] = {
     "йод": ("йод", "йодид"),
     "ихтаммол": ("ихтиол",),
     "ретинол": ("ретинол", "витамин а"),
-    "холекальциферол": ("холекальциферол", "витамин д"),
     "токоферол": ("токоферол", "витамин е"),
     "альфа-токоферола ацетат": ("токоферол", "витамин е"),
     "повидон-йод": ("йодоповидон", "повидон"),
 }
+
+# Vitamin D is spelled four ways across the datasets: холекальциферол,
+# колекальциферол, the Элеовит typo «колекалициферол» and plain «витамин Д3».
+_VIT_D_ALIASES = (
+    "холекальциферол",
+    "колекальциферол",
+    "колекалициферол",
+    "кальциферол",
+    "витамин д3",
+    "витамин д",
+)
+for _vit_d in ("холекальциферол", "колекальциферол", "колекалициферол", "кальциферол"):
+    INN_ALIASES.setdefault(_vit_d, _VIT_D_ALIASES)
+
+# Species names in drugs_calc.json are Russian; dosage_database.json keys are
+# English. The same mapping the VetVoice app uses (AnimalDosage.getForAnimal).
+_SPECIES_TO_KEYS: tuple[tuple[str, str], ...] = (
+    ("собак", "dogs"),
+    ("dog", "dogs"),
+    ("кошк", "cats"),
+    ("cat", "cats"),
+    ("крс", "cattle"),
+    ("cattle", "cattle"),
+    ("коро", "cattle"),
+    ("мрс", "sheep"),
+    ("овц", "sheep"),
+    ("коз", "sheep"),
+    ("sheep", "sheep"),
+    ("свин", "pigs"),
+    ("pig", "pigs"),
+    ("лошад", "horses"),
+    ("horse", "horses"),
+    ("птиц", "poultry"),
+    ("poultry", "poultry"),
+    ("куриц", "poultry"),
+    ("кролик", "rabbits"),
+    ("rabbit", "rabbits"),
+    ("норк", "minks"),
+    ("mink", "minks"),
+    ("пушн", "minks"),
+    ("рыб", "fish"),
+    ("fish", "fish"),
+)
+
+
+def species_keys(ru_name: str) -> list[str]:
+    """Russian species name -> dosage_database keys (several may fit)."""
+    lowered = clean_text(ru_name).lower().replace("ё", "е")
+    keys: list[str] = []
+    for needle, key in _SPECIES_TO_KEYS:
+        if needle in lowered and key not in keys:
+            keys.append(key)
+    return keys
 
 _PLACEHOLDER_INNS = {
     "отсутствует",

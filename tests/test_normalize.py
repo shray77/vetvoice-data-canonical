@@ -21,7 +21,7 @@ def test_dirty_fixture_is_normalized_deterministically():
     first = _document(DIRTY)
     second = _document(DIRTY)
     assert dumps_canonical(first) == dumps_canonical(second)
-    assert len(first["records"]) == 8
+    assert len(first["records"]) == 14
     assert first["source_sha256"]["drugs_calc.json"]
 
 
@@ -105,4 +105,110 @@ def test_report_command_outputs_summary(tmp_path, capsys):
     assert "VetVoice canonical data report" in text
     assert "Conflict records" in text
     assert "Unresolved INNs" in text
+    assert "Species doses" in text
     assert "- #768" in text
+
+
+def test_dosage_database_enriches_missing_dose():
+    # Skeleton's walker yielded «dosages» as the INN — the enricher was dead
+    # code. Now эритропоэтин fills a record without its own dose.
+    document = _document(DIRTY)
+    record = _by_id(document, 990)
+    assert record["dose_kind"] == "iu"
+    assert record["dose_value"] == 100
+    assert record["concentration_kind"] == "iu_per_ml"
+    assert record["volume_10kg"] == 0.5
+    assert record["status"] == "ok"
+    species = {d["species"]: d for d in record["species_doses"]}
+    assert species["Собаки"]["dose_kind"] == "iu"
+    assert species["Кошки"]["dose_value"] == 100
+
+
+def test_species_iu_conflict_is_not_collapsed_into_one_number():
+    # Окситоцин: dogs 30 vs cats 5, both «Доза в МЕ!» — species keep their
+    # own values, the top level stays silent.
+    document = _document(DIRTY)
+    record = _by_id(document, 323)
+    assert record["dose_kind"] == "iu"
+    assert record["dose_value"] is None
+    assert record["volume_10kg"] is None
+    assert "dose_conflicts_across_species" in record["issues"]
+    assert "dose_unit_from_notes" in record["issues"]
+    species = {d["species"]: d for d in record["species_doses"]}
+    assert species["Собаки"]["dose_value"] == 30
+    assert species["Кошки"]["dose_value"] == 5
+
+
+def test_mislabeled_own_mg_dose_gets_iu_kind_from_notes():
+    # Own «30 мг/кг» + substance note «Доза в МЕ!» — kind fixed to iu,
+    # the product number kept.
+    document = _document(DIRTY)
+    record = _by_id(document, 991)
+    assert record["dose_kind"] == "iu"
+    assert record["dose_value"] == 30
+    assert "dose_unit_from_notes" in record["issues"]
+    assert record["volume_10kg"] == 30
+    assert record["status"] == "ok"
+
+
+def test_placeholder_inn_reports_no_inn_without_mining_noise():
+    document = _document(DIRTY)
+    record = _by_id(document, 992)
+    assert record["issues"] == ["no_inn"]
+    assert record["concentration_kind"] == "unknown"
+
+
+def test_fixed_dose_skips_registry_mining():
+    # 1281 skeleton records flooded the report with inn_not_found while
+    # mining compositions their fixed dose can never use.
+    document = _document(DIRTY)
+    record = _by_id(document, 993)
+    assert record["issues"] == []
+    assert record["concentration_kind"] == "unknown"
+
+
+def test_implausible_volume_marks_record_conflict_inline():
+    document = _document(DIRTY)
+    record = _by_id(document, 994)
+    assert record["volume_10kg"] == 20000
+    assert record["status"] == "conflict"
+    assert "implausible_volume" in record["issues"]
+
+
+def test_extract_for_any_inn_prefers_located_inn_failure():
+    from vetvoice_canon.normalize import _extract_for_any_inn
+
+    # «амоксициллин» IS found in the composition with an mg number nearby,
+    # but an IU dose is requested: the honest issue is unit_mismatch, not
+    # the blind inn_not_found of the last combined-INN candidate.
+    result = _extract_for_any_inn(
+        "амоксициллин 100 мг/мл", "амоксициллин, преднизолон", "iu"
+    )
+    assert result.value is None
+    assert "unit_mismatch" in result.issues
+
+
+def test_generation_is_stable_across_hash_seeds():
+    import os
+    import subprocess
+    import sys
+
+    # PYTHONHASHSEED changes set iteration order; token loops must not
+    # depend on it, or the committed canonical flakes in `check` across
+    # CI machines (АЙСИДИВИТ resolved to a different substance per run).
+    script = (
+        "from vetvoice_canon.normalize import generate_document, dumps_canonical;"
+        "import sys;"
+        f"sys.stdout.write(dumps_canonical(generate_document({str(DIRTY)!r})))"
+    )
+    outputs = []
+    for seed in ("1", "42"):
+        result = subprocess.run(
+            [sys.executable, "-c", script],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={**os.environ, "PYTHONHASHSEED": seed},
+        )
+        outputs.append(result.stdout)
+    assert outputs[0] == outputs[1]

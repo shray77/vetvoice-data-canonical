@@ -7,8 +7,16 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .composition import extract_concentration, extract_only_concentration
+from .gates import MAX_ML_PER_10KG, MIN_ML_PER_10KG
 from .model import CanonicalDrug, SpeciesDose
-from .units import clean_text, detect_concentration_unit, detect_dose_kind, parse_loose_number
+from .units import (
+    clean_text,
+    detect_concentration_unit,
+    detect_dose_kind,
+    is_placeholder_inn,
+    parse_loose_number,
+    species_keys,
+)
 
 SOURCE_FILES = {
     "calc": "drugs_calc.json",
@@ -72,23 +80,46 @@ def _dose_from_mapping(data: dict[str, Any], prefix: str) -> tuple[str, float | 
     value = _as_number(data.get(f"{prefix}_per_kg"))
     low = _as_number(data.get(f"{prefix}_min"))
     high = _as_number(data.get(f"{prefix}_max"))
+    # 0 means «absent» in this dataset's convention, not a zero dose.
+    value = value if value and value > 0 else None
+    low = low if low and low > 0 else None
+    high = high if high and high > 0 else None
     if value is None and low is not None and high is not None:
         value = (low + high) / 2
     return kind, value, low, high, unit
 
 
 def _walk_dosages(node: Any, inn: str = "") -> Iterable[tuple[str, str, dict[str, Any]]]:
+    """DEPRECATED — kept only as a thin wrapper for external callers.
+
+    The real traversal is :func:`_iter_dosage_entries`; this walker used to
+    yield «dosages» (the JSON key) as the INN for every entry, so nothing
+    ever matched and the enricher was dead code.
+    """
+    yield from _iter_dosage_entries(node)
+
+
+def _iter_dosage_entries(node: Any) -> Iterable[tuple[str, str, dict[str, Any]]]:
+    """Yield ``(inn, species, dose_mapping)`` from the dosage database.
+
+    The real layout is ``{"meta": ..., "dosages": {inn: {species: {...}}}}``;
+    a bare ``{inn: {...}}`` and a species-level mapping without the wrapper
+    are accepted too (fixtures, future schema tweaks).
+    """
     dose_keys = {"dose_mg_kg", "dose_iu_kg", "dose_mcg_kg", "dose_ml_kg"}
-    if isinstance(node, dict):
-        if dose_keys.intersection(node):
-            yield inn, "", node
-            return
-        for key, value in node.items():
-            next_inn = inn or str(key)
-            yield from _walk_dosages(value, next_inn)
-    elif isinstance(node, list):
-        for value in node:
-            yield from _walk_dosages(value, inn)
+    if not isinstance(node, dict):
+        return
+    subtree = node.get("dosages") if isinstance(node.get("dosages"), dict) else node
+    for inn, species_map in subtree.items():
+        if not isinstance(species_map, dict):
+            continue
+        if dose_keys.intersection(species_map):
+            # A dose mapping directly under the INN — no species level.
+            yield str(inn), "", species_map
+            continue
+        for species, mapping in species_map.items():
+            if isinstance(mapping, dict) and dose_keys.intersection(mapping):
+                yield str(inn), str(species), mapping
 
 
 def _index_registry(registry: dict[str, Any]) -> dict[str, str]:
@@ -106,15 +137,16 @@ def _index_registry(registry: dict[str, Any]) -> dict[str, str]:
 
 
 def _index_dosage(dosage: Any) -> dict[str, dict[str, dict[str, Any]]]:
+    """INN -> {species: dose_mapping}; the first INN word indexes too."""
     index: dict[str, dict[str, dict[str, Any]]] = {}
-    for inn, _, data in _walk_dosages(dosage):
+    for inn, species, data in _iter_dosage_entries(dosage):
         normalized = clean_text(inn).lower()
         if not normalized:
             continue
+        index.setdefault(normalized, {})[species] = data
         first = re.split(r"[,\s]+", normalized)[0]
-        index.setdefault(normalized, {})["_"] = data
         if len(first) >= 4:
-            index.setdefault(first, {})["_"] = data
+            index.setdefault(first, {})[species] = data
     return index
 
 
@@ -128,7 +160,10 @@ def match_key(index: dict[str, Any], name: str) -> str | None:
     if normalized in index:
         return normalized
     tokens = _tokens(name)
-    for token in tokens:
+    # Sorted: set order depends on PYTHONHASHSEED — an unsorted loop made
+    # the canonical output flaky across processes (and broke `check`:
+    # АЙСИДИВИТ resolved to a different substance per run).
+    for token in sorted(tokens):
         if token in index:
             return token
     if not tokens:
@@ -157,11 +192,6 @@ def _registry_composition(index: dict[str, str], inn: str) -> tuple[str, str]:
     return index[key], key
 
 
-def _dosage_for_inn(index: dict[str, dict[str, dict[str, Any]]], inn: str) -> dict[str, Any] | None:
-    entry = match_index(index, inn)
-    return entry.get("_") if isinstance(entry, dict) else None
-
-
 def _index_withdrawal(withdrawal: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
     index: dict[str, dict[str, Any]] = {}
     for entry in (withdrawal or {}).get("drugs", []):
@@ -178,19 +208,56 @@ def _index_withdrawal(withdrawal: dict[str, Any] | None) -> dict[str, dict[str, 
     return index
 
 
+def _dose_from_dosage_mapping(data: dict[str, Any]) -> tuple[str, float | None]:
+    """(kind, value) from a dosage_database species mapping.
+
+    Curated IU beats mg: the dosage database is hand-checked, so
+    ``dose_iu_kg`` wins over an mg value even if both exist.
+    """
+    for key, kind in (
+        ("dose_iu_kg", "iu"),
+        ("dose_mcg_kg", "mcg"),
+        ("dose_mg_kg", "mg"),
+        ("dose_ml_kg", "ml"),
+    ):
+        value = _as_number(data.get(key))
+        if value is not None and value > 0:
+            return kind, value
+    return "unknown", None
+
+
+_DOSAGE_UNIT_BY_KIND = {
+    "iu": "МЕ/кг",
+    "mcg": "мкг/кг",
+    "mg": "мг/кг",
+    "ml": "мл/кг",
+}
+
+
 def _extract_for_any_inn(composition: str, inn: str, dose_kind: str):
     """Try every INN component; combined products list several substances."""
-    candidates = [inn] + [token for token in _tokens(inn) if len(token) >= 4]
+    # Sorted tokens: set iteration order depends on PYTHONHASHSEED, and the
+    # candidate order decides which failure ends up in `issues`.
+    candidates = [inn] + [token for token in sorted(_tokens(inn)) if len(token) >= 4]
     best = None
-    last = None
+    failure = None
     for candidate in candidates:
         result = extract_concentration(composition, candidate, dose_kind)
-        last = result
         if result.value is not None and not result.issues:
             return result
         if result.value is not None and best is None:
             best = result
-    return best or last or extract_concentration(composition, inn, dose_kind)
+        # Keep the most informative failure: unit_mismatch /
+        # foreign_substance_near_inn assume the INN was located at all,
+        # unlike a blind inn_not_found from the last combined-INN candidate
+        # (Максиклавир reported inn_not_found even when its амоксициллин
+        # token WAS found — just without a matching unit nearby).
+        if failure is None or (
+            "inn_not_found" in failure.issues
+            and "inn_not_found" not in result.issues
+        ):
+            failure = result
+    return best or failure or extract_concentration(composition, inn, dose_kind)
 
 
 def _resolve_concentration(
@@ -257,19 +324,73 @@ def _canonical_from_calc(
 
     kind, value, low, high, unit = _dose_from_mapping(calc, "dose")
     issues: list[str] = []
+    species_list = [str(s) for s in calc.get("animals") or []]
 
-    from_dosage = _dosage_for_inn(dosage_index, inn)
-    if from_dosage:
-        notes = clean_text(from_dosage.get("notes"))
-        iu_value = _as_number(from_dosage.get("dose_iu_kg"))
-        mg_value = _as_number(from_dosage.get("dose_mg_kg"))
-        if iu_value and iu_value > 0:
-            kind, value = "iu", iu_value
-            low = high = None
-        elif mg_value and mg_value > 0 and detect_dose_kind(notes) == "iu":
-            kind, value = "iu", mg_value
-            low = high = None
-            issues.append("dose_unit_from_notes")
+    # Species-level doses from the curated dosage database. The skeleton's
+    # walker yielded «dosages» (the JSON key) as the INN for every entry, so
+    # this enricher was dead code; species-aware matching revives it — the
+    # oxytocin trap («dose_mg_kg: 30» + note «Доза в МЕ!») now flows as a
+    # per-species IU dose with an issue marker instead of a silent mg value.
+    #
+    # Only a WHOLE-INN match enriches. A combined product matched by one
+    # token used to inherit that token's species doses and IU-note marker
+    # (АЙСИДИВИТ = АСД + ретинол + токоферол relabeled its own 7.75 мг/кг
+    # into IU through токоферол's «10-20 МЕ/кг» note) — per-token matches
+    # now enrich nothing.
+    dosage_entry = None
+    if not is_placeholder_inn(inn):
+        dosage_key = match_key(dosage_index, inn)
+        if dosage_key is not None and dosage_key == clean_text(inn).lower():
+            entry = dosage_index.get(dosage_key)
+            if isinstance(entry, dict):
+                dosage_entry = entry
+    iu_values: list[float] = []
+    note_marked = False
+    dosage_species: list[SpeciesDose] = []
+    if dosage_entry:
+        for ru_species in species_list:
+            for key in species_keys(ru_species):
+                data = dosage_entry.get(key)
+                if not isinstance(data, dict) or not data:
+                    continue
+                s_kind, s_value = _dose_from_dosage_mapping(data)
+                notes = clean_text(data.get("notes"))
+                if s_kind == "mg" and detect_dose_kind(notes) == "iu":
+                    # «Доза в МЕ!» — an mg-labeled value is really IU.
+                    s_kind = "iu"
+                    note_marked = True
+                if s_kind != "unknown" or s_value is not None:
+                    dosage_species.append(
+                        SpeciesDose(
+                            ru_species,
+                            s_kind,
+                            s_value,
+                            None,
+                            None,
+                            _DOSAGE_UNIT_BY_KIND.get(s_kind, ""),
+                        )
+                    )
+                if s_kind == "iu" and s_value is not None:
+                    iu_values.append(s_value)
+                break
+
+    # Top level stays conservative: a per-animal own dose is never
+    # reinterpreted per kg, and a species disagreement never collapses
+    # into one number.
+    per_animal_own = "животное" in clean_text(unit).lower()
+    if note_marked:
+        issues.append("dose_unit_from_notes")
+    if not per_animal_own:
+        if value is not None and kind in ("mg", "mcg") and note_marked:
+            # Mislabeled own dose: the substance database says the unit is
+            # IU — keep the product number, fix the unit kind.
+            kind, low, high = "iu", None, None
+        elif value is None and kind in ("unknown", "iu") and iu_values:
+            kind, low, high = "iu", None, None
+            if len(set(iu_values)) == 1:
+                value = iu_values[0]
+            else:
+                issues.append("dose_conflicts_across_species")
 
     species_doses: list[SpeciesDose] = []
     for species, data in (calc.get("animal_specific") or {}).items():
@@ -282,7 +403,24 @@ def _canonical_from_calc(
             SpeciesDose(str(species), s_kind, s_value, s_low, s_high, s_unit or str(data.get("dose_unit") or ""))
         )
 
-    composition, registry_inn = _registry_composition(registry_index, inn)
+    # Dosage-database species doses join the product's own ones; a product's
+    # animal_specific row always wins over the INN-generic database.
+    seen_species = {d.species for d in species_doses}
+    for dose in dosage_species:
+        if dose.species not in seen_species:
+            species_doses.append(dose)
+
+    # Registry composition mining feeds per-kg volume math only: for
+    # fixed/count doses there is nothing to divide, and a placeholder INN
+    # cannot be located in any composition. Both paths used to flood the
+    # report with blind inn_not_found noise (1281 fixed-dose + 35
+    # placeholder records out of the skeleton's 1330).
+    if kind in ("mg", "mcg", "iu", "ml") and not is_placeholder_inn(inn):
+        composition, registry_inn = _registry_composition(registry_index, inn)
+    else:
+        composition, registry_inn = "", inn
+        if is_placeholder_inn(inn):
+            issues.append("no_inn")
     conc_value, conc_kind, conc_source, admin, conc_issues, conc_text = _resolve_concentration(
         calc, composition, registry_inn, kind
     )
@@ -302,6 +440,15 @@ def _canonical_from_calc(
         status = "unknown"
     else:
         status = "ok"
+
+    # Implausible volume is visible on the record itself, not only in the
+    # CI gate log (Таблетки кобальта хлорида: 80 мг/кг ÷ 0.04 мг/мл =
+    # 20 000 мл на 10 кг — a consumer must not trust «ok» there).
+    if volume_10kg is not None and (
+        volume_10kg > MAX_ML_PER_10KG or 0 < volume_10kg < MIN_ML_PER_10KG
+    ):
+        status = "conflict"
+        issues.append("implausible_volume")
 
     return CanonicalDrug(
         id=int(calc.get("id") or 0),

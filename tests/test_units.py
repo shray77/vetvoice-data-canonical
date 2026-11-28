@@ -3,6 +3,7 @@ from vetvoice_canon.units import (
     detect_concentration_unit,
     detect_dose_kind,
     parse_loose_number,
+    species_keys,
 )
 
 
@@ -34,3 +35,26 @@ def test_concentration_units_include_latin_iu_and_grams():
     assert detect_concentration_unit("10000 МЕ/г") == ("iu_per_g", "г")
     assert detect_concentration_unit("100 мг/мл") == ("mg_per_ml", "мл")
     assert detect_concentration_unit("мг/мл и 500000 МЕ/мл") == ("mg_per_ml", "мл")
+
+
+def test_species_keys_map_russian_to_english():
+    assert species_keys("Собаки") == ["dogs"]
+    assert species_keys("Кошки") == ["cats"]
+    assert species_keys("КРС") == ["cattle"]
+    assert species_keys("МРС") == ["sheep"]
+    assert species_keys("Свиньи") == ["pigs"]
+    assert species_keys("Лошади") == ["horses"]
+    assert species_keys("Птица") == ["poultry"]
+    assert species_keys("Пушные звери") == ["minks"]
+    assert species_keys("Пчёлы") == []
+
+
+def test_vitamin_d_aliases_cover_registry_spellings():
+    from vetvoice_canon.composition import _inn_variants
+
+    # холекальциферол / колекальциферол / опечатка «колекалициферол»
+    variants = _inn_variants("колекалициферол")
+    assert "холекальциферол" in variants
+    assert "витамин д3" in variants
+    # Short INNs expand through aliases too: «йод» has no >=4 variant.
+    assert "йодид" in _inn_variants("йод")

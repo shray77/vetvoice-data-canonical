@@ -5,7 +5,8 @@
       "cats": {"dose_iu_kg": 100, "notes": ""}
     },
     "окситоцин": {
-      "dogs": {"dose_mg_kg": 30, "notes": "Доза в МЕ! 30-50 МЕ"}
+      "dogs": {"dose_mg_kg": 30, "notes": "Доза в МЕ! 30-50 МЕ"},
+      "cats": {"dose_mg_kg": 5, "notes": "Доза в МЕ! 5 МЕ"}
     }
   }
 }

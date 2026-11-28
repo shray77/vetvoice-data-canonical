@@ -41,13 +41,16 @@ def _inn_variants(inn: str) -> list[str]:
     full = clean_text(inn).lower()
     if len(full) >= 4:
         variants.append(full)
-    for word in re.split(r"[,\s()]+", full):
+    words = re.split(r"[,\s()]+", full)
+    for word in words:
         if len(word) >= 4 and word not in variants:
             variants.append(word)
-    normalized = full.strip()
-    for word in list(variants):
+    # Aliases expand from EVERY word, short ones included: «йод» has no
+    # >=4 variant of its own, yet its aliases (йодид) are the only way into
+    # compositions like «калия йодид».
+    for word in [full, *words]:
         for alias in INN_ALIASES.get(word, ()):
-            if alias not in variants:
+            if len(alias) >= 3 and alias not in variants:
                 variants.append(alias)
     return variants
 

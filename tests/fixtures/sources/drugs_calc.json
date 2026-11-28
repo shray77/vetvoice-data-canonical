@@ -97,6 +97,80 @@
       "concentration": 0,
       "concentration_unit": "мг/мл",
       "concentration_me": "1000"
+    },
+    {
+      "id": 990,
+      "name": "Эпо-тест",
+      "inn": "эритропоэтин",
+      "form": "раствор",
+      "animals": ["Собаки", "Кошки"],
+      "dose_unit": "",
+      "dose_per_kg": 0,
+      "concentration": 0,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 2000
+    },
+    {
+      "id": 323,
+      "name": "Окситоцин",
+      "inn": "окситоцин",
+      "form": "раствор",
+      "animals": ["Собаки", "Кошки"],
+      "dose_unit": "",
+      "dose_per_kg": 0,
+      "concentration": 0,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 10
+    },
+    {
+      "id": 991,
+      "name": "Гормон-тест",
+      "inn": "окситоцин",
+      "form": "раствор",
+      "animals": ["Собаки"],
+      "dose_unit": "мг/кг",
+      "dose_per_kg": 30,
+      "concentration": 0,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 10
+    },
+    {
+      "id": 992,
+      "name": "Пустышка без МНН",
+      "inn": "не присвоено",
+      "form": "порошок",
+      "animals": ["КРС"],
+      "dose_unit": "fixed",
+      "dose_per_kg": 0,
+      "fixed_dose": {"КРС": "2 мл однократно"},
+      "concentration": 0,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 0
+    },
+    {
+      "id": 993,
+      "name": "Фиксдоза с МНН",
+      "inn": "амоксициллин",
+      "form": "порошок",
+      "animals": ["КРС"],
+      "dose_unit": "fixed",
+      "dose_per_kg": 0,
+      "fixed_dose": {"КРС": "1 мл в/м"},
+      "concentration": 0,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 0
+    },
+    {
+      "id": 994,
+      "name": "Таблетки тестовые",
+      "inn": "тест",
+      "form": "таблетки",
+      "animals": ["Собаки"],
+      "dose_unit": "мг/кг",
+      "dose_per_kg": 80,
+      "concentration": 0.04,
+      "concentration_unit": "мг/мл",
+      "concentration_me": 0
     }
   ]
 }

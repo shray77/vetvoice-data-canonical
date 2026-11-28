@@ -34,6 +34,11 @@ def render_report(document: dict[str, Any]) -> str:
         "",
         *[f"- {name}: {count}" for name, count in by_conc.most_common()],
         "",
+        "## Species doses",
+        "",
+        f"- records with species doses: {sum(1 for d in records if d.species_doses)}",
+        f"- species dose rows total: {sum(len(d.species_doses) for d in records)}",
+        "",
         "## Gate issues",
         "",
         f"- ERROR: {sum(1 for i in issues if i.severity == 'ERROR')}",
@@ -47,6 +52,11 @@ def render_report(document: dict[str, Any]) -> str:
 
     unresolved = [drug for drug in records if "inn_not_found" in drug.issues]
     unresolved_counts = Counter(drug.inn for drug in unresolved)
+    lines.append(
+        "(registry mining runs only for per-kg dose kinds with a real INN; "
+        "placeholder INNs are reported as no_inn)"
+    )
+    lines.append("")
     if unresolved_counts:
         for inn, count in unresolved_counts.most_common(10):
             lines.append(f"- `{inn}`: {count}")
