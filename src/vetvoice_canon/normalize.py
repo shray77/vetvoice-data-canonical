@@ -37,6 +37,11 @@ def _read_json(path: Path) -> Any:
         return json.load(handle)
 
 
+def _source_hash(raw: bytes) -> str:
+    """Hash normalized text: Windows checkouts use CRLF, CI uses LF."""
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def load_sources(source_dir: str | Path) -> dict[str, Any]:
     """Load raw VetVoice assets and record their hashes for reproducibility."""
     root = Path(source_dir)
@@ -50,14 +55,14 @@ def load_sources(source_dir: str | Path) -> dict[str, Any]:
         if not path.is_file():
             raise FileNotFoundError(f"missing required source: {path}")
         raw = path.read_bytes()
-        hashes[filename] = hashlib.sha256(raw).hexdigest()
+        hashes[filename] = _source_hash(raw)
         data[key] = json.loads(raw.decode("utf-8"))
 
     for key, filename in OPTIONAL_SOURCE_FILES.items():
         path = root / filename
         if path.is_file():
             raw = path.read_bytes()
-            hashes[filename] = hashlib.sha256(raw).hexdigest()
+            hashes[filename] = _source_hash(raw)
             data[key] = json.loads(raw.decode("utf-8"))
         else:
             data[key] = None

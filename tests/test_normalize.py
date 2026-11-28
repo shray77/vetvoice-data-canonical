@@ -17,6 +17,12 @@ def _by_id(document, drug_id):
     return next(record for record in document["records"] if record["id"] == drug_id)
 
 
+def test_source_hash_ignores_windows_line_endings():
+    from vetvoice_canon.normalize import _source_hash
+
+    assert _source_hash(b'{"a": 1}\n') == _source_hash(b'{"a": 1}\r\n')
+
+
 def test_dirty_fixture_is_normalized_deterministically():
     first = _document(DIRTY)
     second = _document(DIRTY)
