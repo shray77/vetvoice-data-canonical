@@ -2418,9 +2418,7 @@
       "form": "Порошок для приёма внутрь",
       "id": 43,
       "inn": "колистин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Полимиксин 6 млн. МЕ и 12 млн. МЕ",
       "side_effects": [],
       "species": [
@@ -35470,9 +35468,7 @@
       "form": "Порошок для приёма внутрь",
       "id": 570,
       "inn": "колистин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Колингор 12М",
       "side_effects": [],
       "species": [
@@ -46574,9 +46570,7 @@
       "form": "Порошок микрогранулированный для перорального применения",
       "id": 755,
       "inn": "колистин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "КОЛИСТИМ К",
       "side_effects": [],
       "species": [
@@ -51859,9 +51853,7 @@
       "form": "Порошок для орального применения",
       "id": 836,
       "inn": "колистин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "ВЕТКОЛ ВС 6 и ВЕТКОЛ ВС 12",
       "side_effects": [],
       "species": [
@@ -57680,9 +57672,7 @@
       "form": "Суспензия для интрацистернального введения",
       "id": 920,
       "inn": "прокаина бензилпенициллин, дигидрострептомицина сульфат, нафциллин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Нафпензал DC",
       "side_effects": [],
       "species": [
@@ -71580,9 +71570,7 @@
       "form": "Порошок для орального применения",
       "id": 1144,
       "inn": "колистин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Колимиксол® 6 млн МЕ и 12 млн МЕ",
       "side_effects": [],
       "species": [
@@ -71675,9 +71663,7 @@
       "form": "Суспензия для инъекций",
       "id": 1145,
       "inn": "бензилпенициллин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Пеникел 15+15 ЛА",
       "side_effects": [],
       "species": [
@@ -72182,9 +72168,7 @@
       "form": "Суспензия для инъекций",
       "id": 1151,
       "inn": "бензилпенициллин, дигидрострептомицин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Неострепин™ 200/200",
       "side_effects": [],
       "species": [
@@ -78078,9 +78062,7 @@
       "form": "Суспензия для инъекций",
       "id": 1258,
       "inn": "бензилпенициллин, дигидрострептомицин",
-      "issues": [
-        "dose_unit_from_notes"
-      ],
+      "issues": [],
       "name": "Комбикел 40 ЛА",
       "side_effects": [],
       "species": [
@@ -96247,7 +96229,6 @@
       "id": 1549,
       "inn": "колистин",
       "issues": [
-        "dose_unit_from_notes",
         "no_number_near_inn"
       ],
       "name": "Колистин 2 млн.",
@@ -120182,7 +120163,6 @@
       "id": 1946,
       "inn": "бензилпенициллин",
       "issues": [
-        "dose_unit_from_notes",
         "no_volume_basis"
       ],
       "name": "Бензилпенициллина натриевая соль для инъекций",
@@ -194655,7 +194635,7 @@
   "source_sha256": {
     "advanced/side_effects.json": "6c6cfbb36050ece6e6690948a18cf9495ddce30ba41d1d66aff66566694ff2d8",
     "advanced/withdrawal_by_product.json": "1f05592aadd81b84467566e3b0bbc1d9ca4edf2a6c298363ab5b88e179edcd56",
-    "dosage_database.json": "c5d89b2ebd100abf92d9f5669e9be6bcea3bf79eca299f418394285a310987ff",
+    "dosage_database.json": "5dddd15759f20a32ab975986bb789b158986dc4aa8ae1b245bbddcf10ee1d9ef",
     "drugs_calc.json": "f192921fa797a0c9b2bcd2edfe1ed2da77219f5de238b8c670d313d6c4b797fa",
     "drugs_registry.json": "adb2866b964d9d66143fbc3d75515ac6190da0ad8ae9d02a894e8b92212872e1",
     "unofficial_protocols.json": "d91122704cde90d84f7bae2cb7a66325e112a65d6f282db362a00a6f54f9a708"

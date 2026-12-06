@@ -45,14 +45,14 @@ Schema version: `1`
 ## Gate issues
 
 - ERROR: 3
-- WARN: 103
+- WARN: 92
 
 - `ambiguous_composition`: 41
 - `iu_dose_without_iu_concentration`: 26
-- `dose_unit_from_notes`: 14
 - `concentration_without_basis`: 10
 - `feed_basis_dose`: 6
 - `implausible_dose`: 4
+- `dose_unit_from_notes`: 3
 - `implausible_volume`: 3
 - `b4_unit_transfer`: 1
 - `unknown_dose_kind`: 1
