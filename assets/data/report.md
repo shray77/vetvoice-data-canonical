@@ -1,61 +1,61 @@
 # VetVoice canonical data report
 
-Records: **3837**
+Records: **4132**
 Schema version: `1`
 
 ## Status
 
-- unknown: 2568
+- unknown: 2863
 - ok: 1266
 - conflict: 3
 
 ## Dose kinds
 
 - mg: 2231
-- fixed: 1495
+- fixed: 1785
 - iu: 62
 - ml: 46
+- unknown: 6
 - mcg: 2
-- unknown: 1
 
 ## Dose basis
 
-- per_kg: 2336
-- per_animal: 1495
+- per_kg: 2341
+- per_animal: 1785
 - per_feed: 6
 
 ## Concentration kinds
 
 - mg_per_ml: 2100
-- unknown: 1690
+- unknown: 1985
 - iu_per_ml: 41
 - iu_per_g: 6
 
 ## Species doses
 
-- records with species doses: 2230
-- species dose rows total: 5123
+- records with species doses: 2232
+- species dose rows total: 5125
 
 ## Enrichment
 
-- records with side effects: 286
-- records with unofficial protocols: 2054
-- records with withdrawal data: 1067
+- records with side effects: 288
+- records with unofficial protocols: 2257
+- records with withdrawal data: 1072
 
 ## Gate issues
 
 - ERROR: 3
-- WARN: 92
+- WARN: 97
 
 - `ambiguous_composition`: 41
 - `iu_dose_without_iu_concentration`: 26
 - `concentration_without_basis`: 10
 - `feed_basis_dose`: 6
+- `unknown_dose_kind`: 6
 - `implausible_dose`: 4
 - `dose_unit_from_notes`: 3
 - `implausible_volume`: 3
 - `b4_unit_transfer`: 1
-- `unknown_dose_kind`: 1
 
 ## Unresolved INNs
 
